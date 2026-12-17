@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #111111;
+    scroll-padding-top: 4rem;
+  }
+}
+
+/* Exact crop of 4_a070a36f.png (content bbox: 176..1723 x 680..1150 out of 2000x2000) */
+.hero-logo-frame {
+  aspect-ratio: 1547 / 470;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-logo-img {
+  width: 129.2825%;
+  max-width: none;
+  height: auto;
+  transform: translate(-8.8%, -34%);
+  display: block;
+}
+
+/* Gradual 30-degree slanted feather (60deg gradient axis) shifted left to showcase more photo */
+.hero-feather-mask {
+  background: linear-gradient(
+    60deg,
+    #ffffff 0%,
+    #ffffff 14%,
+    rgba(255, 255, 255, 0.93) 22%,
+    rgba(255, 255, 255, 0.76) 30%,
+    rgba(255, 255, 255, 0.46) 38%,
+    rgba(255, 255, 255, 0.18) 46%,
+    rgba(255, 255, 255, 0.04) 54%,
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-feather-mask {
+    background: linear-gradient(
+      172deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.9) 34%,
+      rgba(255, 255, 255, 0.62) 54%,
+      rgba(255, 255, 255, 0.22) 74%,
+      rgba(255, 255, 255, 0) 88%
+    );
+  }
+}
+
+/* Slow continuous Ken Burns pan & zoom keyframes */
+@keyframes kenBurnsZoomInRight {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.6%, -0.9%, 0);
+  }
+}
+
+@keyframes kenBurnsZoomInLeft {
+  0% {
+    transform: scale(1.01) translate3d(-1.2%, 0.4%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(1%, -0.8%, 0);
+  }
+}
+
+.kb-motion-0 {
+  animation: kenBurnsZoomInRight 10s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.kb-motion-1 {
+  animation: kenBurnsZoomInLeft 10s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-motion-0,
+  .kb-motion-1 {
+    animation: none;
+    transform: scale(1.01);
+  }
+}
+
+/* Gentle floating hover for Perspectives Slide objects */
+@keyframes objectHoverFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes objectHoverShadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.55;
+  }
+}
+
+.perspective-float-0 {
+  animation: objectHoverFloat 4.4s ease-in-out 0s infinite;
+}
+.perspective-float-1 {
+  animation: objectHoverFloat 4.8s ease-in-out -1.1s infinite;
+}
+.perspective-float-2 {
+  animation: objectHoverFloat 4.6s ease-in-out -2.2s infinite;
+}
+.perspective-float-3 {
+  animation: objectHoverFloat 5s ease-in-out -3.1s infinite;
+}
+
+.perspective-shadow-0 {
+  animation: objectHoverShadow 4.4s ease-in-out 0s infinite;
+}
+.perspective-shadow-1 {
+  animation: objectHoverShadow 4.8s ease-in-out -1.1s infinite;
+}
+.perspective-shadow-2 {
+  animation: objectHoverShadow 4.6s ease-in-out -2.2s infinite;
+}
+.perspective-shadow-3 {
+  animation: objectHoverShadow 5s ease-in-out -3.1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perspective-float-0,
+  .perspective-float-1,
+  .perspective-float-2,
+  .perspective-float-3,
+  .perspective-shadow-0,
+  .perspective-shadow-1,
+  .perspective-shadow-2,
+  .perspective-shadow-3 {
+    animation: none;
+  }
+}
+
+/* Color-grading interactive split & tone filters */
+.color-grade-before-layer {
+  clip-path: inset(0 calc(100% - var(--split, 52%)) 0 0);
+}
+
+.color-grade-divider {
+  left: var(--split, 52%);
+}
+
+.color-grade-before-img {
+  filter: saturate(0.92) contrast(0.91) brightness(1.04) hue-rotate(6deg);
+}
+
+.color-grade-after-img {
+  filter: contrast(1.16) saturate(1.24) brightness(1.01);
+}
+
+/* Seamless black edge feathering for Aerial Photography night video */
+.aerial-video-feather {
+  background:
+    linear-gradient(
+      90deg,
+      #000000 0%,
+      #000000 4%,
+      rgba(0, 0, 0, 0.85) 12%,
+      rgba(0, 0, 0, 0.45) 22%,
+      rgba(0, 0, 0, 0.12) 30%,
+      rgba(0, 0, 0, 0) 36%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0) 10%,
+      rgba(0, 0, 0, 0) 86%,
+      rgba(0, 0, 0, 0.65) 100%
+    );
+}

@@ -106,6 +106,13 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 </button>
               );
             })}
+            <button
+              type="button"
+              onClick={() => handleSelect('orders')}
+              className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#2E3A67] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#222C52] cursor-pointer"
+            >
+              Request a Quote
+            </button>
           </nav>
         </div>
       )}

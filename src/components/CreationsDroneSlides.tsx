@@ -3,14 +3,10 @@ import { motion } from 'motion/react';
 
 const STUDIO_EASE = [0.16, 1, 0.3, 1] as const;
 
-const AERIAL_DRONE_SRC =
-  '/assets/aistudio/07b4699b-5c10-4dd2-a131-5fac36f28e1f_2b71dc86.png';
-const FPV_DRONE_SRC =
-  '/assets/aistudio/2dc118ac-95e7-44af-87f0-b0975ff4be90_9891c288.png';
-const AERIAL_VIDEO_WEB_SRC = '/assets/aerial-street-web.mp4';
-const AERIAL_VIDEO_FALLBACK_SRC =
-  '/assets/aistudio/Video_20261214_200550_790_61523d58.mp4';
-const AERIAL_POSTER_SRC = '/assets/aerial-street-poster.jpg';
+const AERIAL_DRONE_SRC = '/assets/gear/drone-mavic.png';
+const FPV_DRONE_SRC = '/assets/gear/drone-fpv.png';
+const AERIAL_VIDEO_SRC = '/assets/video/night-street-aerial.mp4';
+const AERIAL_POSTER_SRC = '/assets/video/night-street-aerial-poster.jpg';
 
 export function AerialDroneSlide() {
   const [droneError, setDroneError] = useState(false);
@@ -75,8 +71,7 @@ export function AerialDroneSlide() {
             onError={() => setVideoError(true)}
             className="h-full w-full object-cover object-[50%_22%] brightness-125 contrast-105"
           >
-            <source src={AERIAL_VIDEO_WEB_SRC} type="video/mp4" />
-            <source src={AERIAL_VIDEO_FALLBACK_SRC} type="video/mp4" />
+            <source src={AERIAL_VIDEO_SRC} type="video/mp4" />
           </video>
         ) : (
           <img
@@ -101,13 +96,13 @@ export function AerialDroneSlide() {
           transition={{ duration: 0.65, ease: STUDIO_EASE }}
           className="max-w-2xl"
         >
-          <h1
+          <h2
             id="aerial-heading"
-            className="text-[clamp(1.85rem,3.1vw,2.75rem)] font-medium tracking-[-0.02em] leading-[1.15] text-white text-balance"
+            className="text-[clamp(1.85rem,3.1vw,2.75rem)] font-medium leading-[1.15] tracking-[-0.02em] text-balance text-white"
           >
-            Aerial Photography, when you need it
-          </h1>
-          <p className="mt-2.5 sm:pl-10 text-[15px] sm:text-base font-normal leading-[1.5] tracking-[0.005em] text-slate-200">
+            Aerial photography, when you need it
+          </h2>
+          <p className="mt-2.5 text-[15px] font-normal leading-[1.5] tracking-[0.005em] text-slate-200 sm:text-base">
             Catch the overhead.
           </p>
         </motion.div>
@@ -141,26 +136,23 @@ export function AerialDroneSlide() {
 
 interface FpvClip {
   id: string;
-  webSrc: string;
-  fallbackSrc: string;
+  src: string;
   posterSrc: string;
   label: string;
 }
 
 const FPV_CLIPS: FpvClip[] = [
   {
-    id: 'indoor-flythrough',
-    webSrc: '/assets/fpv-indoor-web.mp4',
-    fallbackSrc: '/assets/aistudio/FPVshotcut_11a648a5.mp4',
-    posterSrc: '/assets/fpv-indoor-poster.jpg',
-    label: 'Indoor residential FPV drone flythrough',
+    id: 'night-avenue',
+    src: '/assets/video/night-avenue-clip.mp4',
+    posterSrc: '/assets/video/night-avenue-poster.jpg',
+    label: 'Night aerial flight down a city avenue',
   },
   {
-    id: 'outdoor-trail-flythrough',
-    webSrc: '/assets/fpv-outdoor-web.mp4',
-    fallbackSrc: '/assets/aistudio/trimmedFPV__online-video-cutter.com__c8fb530b.mp4',
-    posterSrc: '/assets/fpv-outdoor-poster.jpg',
-    label: 'High-speed outdoor FPV forest trail flythrough',
+    id: 'city-ascent',
+    src: '/assets/video/city-ascent-clip.mp4',
+    posterSrc: '/assets/video/city-ascent-poster.jpg',
+    label: 'Night aerial ascent toward the city lights',
   },
 ];
 
@@ -241,8 +233,8 @@ export function FpvFlythroughsSlide() {
           >
             FPV shots and flythroughs
           </h2>
-          <p className="mt-2.5 max-w-[34ch] text-[15px] sm:text-base font-normal leading-[1.45] text-[#222222]">
-            Get the cinematic flythrough or high speeds mixed with gaps for an
+          <p className="mt-2.5 max-w-[38ch] text-[15px] font-normal leading-[1.45] text-[#222222] sm:text-base">
+            Cinematic flythroughs and high-speed runs through tight gaps for an
             immersive shot
           </p>
         </motion.div>
@@ -308,8 +300,7 @@ export function FpvFlythroughsSlide() {
                       aria-label={clip.label}
                       className="h-full w-full object-cover object-center"
                     >
-                      <source src={clip.webSrc} type="video/mp4" />
-                      <source src={clip.fallbackSrc} type="video/mp4" />
+                      <source src={clip.src} type="video/mp4" />
                     </video>
                   ) : (
                     <img

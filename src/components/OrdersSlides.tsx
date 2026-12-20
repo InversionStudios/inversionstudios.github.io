@@ -15,31 +15,33 @@ interface WorkflowStep {
 const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     id: 'email-form',
-    imageSrc: '/src/assets/images/how_it_works_email_form_1797352644255.jpg',
+    imageSrc: '/assets/images/step-email.jpg',
     imageAlt: 'Person typing an inquiry on a laptop at a sunlit desk',
-    description: 'Email us and fill out a form of what shots you need',
+    title: 'Send your request',
+    description: 'Email us or fill out the form with the shots you need.',
   },
   {
     id: 'order-window',
-    imageSrc: '/src/assets/images/how_it_works_calendar_1797352646060.jpg',
+    imageSrc: '/assets/images/step-schedule.jpg',
     imageAlt: 'Monthly calendar grid for scheduling a shoot window',
-    title: 'Order Window',
-    description: "We'll give you what time works for us",
+    title: 'Pick a window',
+    description: "We'll confirm a shoot window that works for both of us.",
   },
   {
     id: 'on-site-shoot',
-    imageSrc: '/src/assets/images/how_it_works_cinema_lens_1797352643741.jpg',
+    imageSrc: '/assets/images/step-shoot.jpg',
     imageAlt: 'Cinema camera lens with warm studio rim lighting',
-    title: "We'll come to your estate to take the shots",
+    title: 'On-site shoot',
     description:
-      "We'll give you some run downs and the overall shots and give you samples",
+      'We come to your property, set up the shots and collect samples as we go.',
   },
   {
     id: 'color-grading-pricing',
-    imageSrc: '/src/assets/images/how_it_works_color_grading_1797352645376.jpg',
+    imageSrc: '/assets/images/step-grading.jpg',
     imageAlt: 'Photographer reviewing and color grading images on a laptop',
+    title: 'Grading and quote',
     description:
-      "Over the next 2-7 days, we'll be color grading the images and give you the price",
+      'Over the next 2-7 days we grade the images and send your samples and price.',
   },
 ];
 
@@ -214,8 +216,7 @@ export function OrderFormSlide() {
               Ready to work with us?
             </h2>
             <p className="mt-3 max-w-[30ch] text-[15px] sm:text-base font-normal leading-[1.5] text-[#222222]">
-              Fill out this form for your property and we&apos;ll send you a
-              quote
+              Tell us about your property and we&apos;ll send you a quote.
             </p>
             <p className="mt-6 text-sm text-[#555555]">
               Direct inquiries:{' '}
@@ -251,14 +252,15 @@ export function OrderFormSlide() {
                   <div className="rounded-lg bg-white p-5 border border-black/[0.08]">
                     <div className="flex items-center gap-2.5 text-sm font-semibold text-[#2E3A67]">
                       <Check className="h-4 w-4 shrink-0" />
-                      <span>Quote request prepared</span>
+                      <span>Your quote request is ready</span>
                     </div>
                     <p className="mt-2 text-sm leading-relaxed text-[#333333]">
-                      Thank you! We received your selection for{' '}
+                      Your request for{' '}
                       <span className="font-medium text-[#111111]">
                         {submittedOrder.services.join(', ')}
                       </span>{' '}
-                      and will reply to{' '}
+                      is ready to send. Open it in your email app below and
+                      we&apos;ll reply to{' '}
                       <span className="font-medium text-[#111111]">
                         {submittedOrder.email}
                       </span>{' '}
@@ -402,7 +404,7 @@ export function OrderFormSlide() {
                     type="submit"
                     className="w-full min-h-[44px] rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#222222] active:scale-[0.99] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
                   >
-                    Submit Order
+                    Prepare quote request
                   </button>
                 </form>
               )}

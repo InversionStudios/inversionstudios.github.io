@@ -3,8 +3,7 @@ import { motion } from 'motion/react';
 
 const STUDIO_EASE = [0.16, 1, 0.3, 1] as const;
 
-const DOLLHOUSE_SCAN_SRC =
-  '/assets/aistudio/5x3298jkleka1_c0a84a39.png';
+const DOLLHOUSE_SCAN_SRC = '/assets/photos/dollhouse-scan.png';
 
 function SweepingWireframeBackdrop() {
   const cols = 24;
@@ -122,8 +121,9 @@ export default function MappingSlide() {
           >
             3D scanning and mapping
           </h2>
-          <p className="mt-3 max-w-[26ch] text-[15px] sm:text-base font-normal leading-[1.48] text-[#222222]">
-            Get a new way for a user to check out a real estate property
+          <p className="mt-3 max-w-[30ch] text-[15px] font-normal leading-[1.48] text-[#222222] sm:text-base">
+            A new way for buyers to walk through a real estate property before
+            they visit
           </p>
         </motion.div>
 

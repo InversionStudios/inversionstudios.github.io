@@ -19,28 +19,28 @@ interface PerspectiveItem {
 const PERSPECTIVES: PerspectiveItem[] = [
   {
     id: 'color-graded-photography',
-    label: 'High-Quality Color-graded photography',
-    imageSrc: '/assets/aistudio/076141ad-21e9-4b77-a303-d91699220f07_fabce66b.png',
+    label: 'High-quality color-graded photography',
+    imageSrc: '/assets/gear/camera-sony.png',
     imageAlt: 'Sony mirrorless camera in isometric angle for high-quality photography',
-    imageClassName: 'h-[168px] w-[168px]',
+    imageClassName: 'h-[210px] w-[210px]',
     floatClass: 'perspective-float-0',
     shadowClass: 'perspective-shadow-0',
   },
   {
     id: 'aerial-photography',
-    label: 'Aerial Photography From Above',
-    imageSrc: '/assets/aistudio/07b4699b-5c10-4dd2-a131-5fac36f28e1f_2b71dc86.png',
+    label: 'Aerial photography from above',
+    imageSrc: '/assets/gear/drone-mavic.png',
     imageAlt: 'Aerial photography quadcopter drone hovering',
-    imageClassName: 'h-[190px] w-[190px]',
+    imageClassName: 'h-[210px] w-[210px]',
     floatClass: 'perspective-float-1',
     shadowClass: 'perspective-shadow-1',
   },
   {
     id: 'fpv-flythroughs',
     label: 'Indoor/Outdoor FPV cinematic flythroughs',
-    imageSrc: '/assets/aistudio/2dc118ac-95e7-44af-87f0-b0975ff4be90_9891c288.png',
+    imageSrc: '/assets/gear/drone-fpv.png',
     imageAlt: 'Cinewhoop FPV drone for indoor and outdoor flythroughs',
-    imageClassName: 'h-[190px] w-[190px]',
+    imageClassName: 'h-[210px] w-[210px]',
     floatClass: 'perspective-float-2',
     shadowClass: 'perspective-shadow-2',
   },
@@ -79,13 +79,13 @@ export default function PerspectivesSlide() {
           >
             Photography from all perspectives
           </h2>
-          <p className="mt-2.5 max-w-[26ch] text-[15px] sm:text-base font-normal leading-[1.45] text-[#222222]">
-            Every angle you need, for your real estate property
+          <p className="mt-2.5 max-w-[30ch] text-[15px] font-normal leading-[1.45] text-[#222222] sm:text-base">
+            Every angle you need for your real estate property
           </p>
         </motion.div>
 
         {/* 4-Column Hovering Showcase */}
-        <div className="mt-14 sm:mt-16 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        <div className="mt-10 grid grid-cols-1 gap-12 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {PERSPECTIVES.map((item, index) => (
             <motion.article
               key={item.id}
@@ -102,7 +102,7 @@ export default function PerspectivesSlide() {
               {/* Visual Hover Stage + Isometric Grid Shadow */}
               <div className="relative flex w-full flex-col items-center justify-end pt-2">
                 <div
-                  className={`flex h-[175px] w-full items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-2 ${item.floatClass}`}
+                  className={`flex h-[195px] w-full items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-2 ${item.floatClass}`}
                 >
                   {item.imageSrc && !failedImages[item.id] ? (
                     <img
@@ -113,7 +113,7 @@ export default function PerspectivesSlide() {
                         setFailedImages((prev) => ({ ...prev, [item.id]: true }))
                       }
                       className={`object-contain select-none drop-shadow-[0_14px_18px_rgba(15,23,42,0.16)] ${
-                        item.imageClassName ?? 'h-[175px] w-[175px]'
+                        item.imageClassName ?? 'h-[195px] w-[195px]'
                       }`}
                     />
                   ) : (

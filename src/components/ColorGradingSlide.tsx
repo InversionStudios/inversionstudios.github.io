@@ -3,7 +3,7 @@ import { MoveHorizontal } from 'lucide-react';
 import { motion } from 'motion/react';
 
 const STUDIO_EASE = [0.16, 1, 0.3, 1] as const;
-const GRADING_PHOTO_SRC = '/assets/aistudio/unnamed_2baf72f2.webp';
+const GRADING_PHOTO_SRC = '/assets/photos/sunset-breakwater.webp';
 const INITIAL_SPLIT = 52;
 
 export default function ColorGradingSlide() {
@@ -83,14 +83,12 @@ export default function ColorGradingSlide() {
           >
             Professional
             <br />
-            Color-
-            <br />
-            grading
+            color grading
           </h2>
 
-          <p className="mt-5 max-w-[23ch] text-[15px] font-normal leading-[1.55] tracking-[0.005em] text-slate-200/90">
-            Color grading can produce detailed images through bad lighting or
-            change the tone or style of an image
+          <p className="mt-5 max-w-[24ch] text-[15px] font-normal leading-[1.55] tracking-[0.005em] text-slate-200/90">
+            Grading recovers detail in difficult light and sets the tone or
+            style of an image. Drag the divider to compare.
           </p>
         </motion.div>
 

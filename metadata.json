@@ -2,5 +2,5 @@
   "name": "Inversion Studios Photography",
   "description": "Professional real estate photography, aerial drone shots, FPV cinematic flythroughs, and 3D mapping by Inversion Studios.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

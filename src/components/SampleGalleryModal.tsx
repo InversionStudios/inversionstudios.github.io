@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
@@ -17,47 +17,47 @@ interface SamplePhoto {
 
 const SAMPLE_PHOTOS: SamplePhoto[] = [
   {
-    id: 'alpine-emerald-lake',
-    src: '/assets/aistudio/unnamed__3__cd563098.webp',
-    title: 'Golden Peak Reflection',
+    id: 'sunset-breakwater',
+    src: '/assets/photos/sunset-breakwater.webp',
+    title: 'Sunset Breakwater',
     category: 'Landscape',
-    subtitle: 'High-dynamic-range alpine sunset reflection',
+    subtitle: 'Pink and amber sky over calm ocean water',
     featured: true,
   },
   {
-    id: 'sunset-jetty',
-    src: '/assets/aistudio/unnamed_2baf72f2.webp',
-    title: 'Ocean Jetty Dusk',
-    category: 'Color Graded',
-    subtitle: 'Warm split-tone twilight coastal grade',
+    id: 'midnight-avenue',
+    src: '/assets/gallery/midnight-avenue.jpg',
+    title: 'Midnight Avenue',
+    category: 'Aerial & FPV',
+    subtitle: 'Top-down night flight over a city street',
   },
   {
-    id: 'misty-mountain-panorama',
-    src: '/assets/aistudio/unnamed__2__5eab55e8.webp',
-    title: 'Misty Basin Panorama',
+    id: 'city-lights',
+    src: '/assets/gallery/city-lights.jpg',
+    title: 'City Lights',
+    category: 'Aerial & FPV',
+    subtitle: 'Rising toward the distant skyline',
+  },
+  {
+    id: 'night-boulevard',
+    src: '/assets/gallery/night-boulevard.jpg',
+    title: 'Night Boulevard',
+    category: 'Aerial & FPV',
+    subtitle: 'A long, lit avenue seen from above',
+  },
+  {
+    id: 'harbor-dusk',
+    src: '/assets/photos/harbor-dusk.webp',
+    title: 'Harbor at Dusk',
     category: 'Landscape',
-    subtitle: 'Wide-format atmospheric lake horizon',
+    subtitle: 'Boats resting beneath the evening hills',
   },
   {
-    id: 'interior-fpv-hall',
-    src: '/assets/fpv-indoor-poster.jpg',
-    title: 'Sunlit Residence Flythrough',
-    category: 'Aerial & FPV',
-    subtitle: 'Indoor cinewhoop single-take perspective',
-  },
-  {
-    id: 'night-overhead-avenue',
-    src: '/assets/aerial-street-poster.jpg',
-    title: 'Midnight Street Overhead',
-    category: 'Aerial & FPV',
-    subtitle: 'Top-down night aerial street framing',
-  },
-  {
-    id: 'forest-trail-chase',
-    src: '/assets/fpv-outdoor-poster.jpg',
-    title: 'Pine Trail Chase',
-    category: 'Aerial & FPV',
-    subtitle: 'High-speed outdoor FPV corridor run',
+    id: 'breakwater-graded',
+    src: '/assets/gallery/breakwater-graded.jpg',
+    title: 'Breakwater, Graded',
+    category: 'Color Graded',
+    subtitle: 'Warm, high-contrast edit of the sunset pier',
   },
 ];
 
@@ -81,6 +81,9 @@ export default function SampleGalleryModal({
     useState<GalleryCategory>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   const filteredPhotos = useMemo(() => {
     if (selectedCategory === 'All') return SAMPLE_PHOTOS;
@@ -93,10 +96,41 @@ export default function SampleGalleryModal({
       return;
     }
 
+    lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus(), 40);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      lastFocusedRef.current?.focus?.();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setLightboxIndex(null);
+      return;
+    }
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables || focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
       if (e.key === 'Escape') {
         if (lightboxIndex !== null) {
           setLightboxIndex(null);
@@ -135,6 +169,7 @@ export default function SampleGalleryModal({
       {isOpen && (
         <motion.div
           key="sample-gallery-dialog"
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Sample photos gallery"
@@ -171,6 +206,7 @@ export default function SampleGalleryModal({
 
             <button
               type="button"
+              ref={closeButtonRef}
               onClick={onClose}
               aria-label="Close sample photos gallery"
               className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/10 hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-white"

@@ -8,6 +8,13 @@ The site is a static Vite build deployed to GitHub Pages from
 The workflow is `.github/workflows/publish-page.yml`. It runs on a push to
 `main` (or by manual dispatch):
 
+Repository Settings -> Pages -> Build and deployment -> Source must be
+**GitHub Actions**, not **Deploy from a branch**. With the branch source,
+GitHub serves the repository's own `index.html` (which points at
+`/src/main.tsx`) instead of the built `dist/`, and the deployed page is blank.
+
+The workflow steps:
+
 1. Checkout the repository.
 2. Install Bun.
 3. `bun install --frozen-lockfile`.

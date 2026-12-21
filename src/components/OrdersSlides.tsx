@@ -5,7 +5,7 @@ import type { PageId } from './Navbar';
 
 const FORM_ENDPOINT =
   import.meta.env.VITE_FORM_ENDPOINT?.trim() ||
-  'https://formsubmit.co/ajax/inversionstudios75@gmail.com';
+  'https://formsubmit.co/ajax/5db1e702e4332e8571ab3e7c52e561c8';
 
 const PRIMARY_BUTTON =
   'hover-lift inline-flex min-h-[48px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg bg-accent px-5 py-3 text-sm font-medium text-white hover:bg-accent-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70';
@@ -397,7 +397,7 @@ export function ClosingCallFooter({
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-2">
+            <form onSubmit={handleSubmit} action={FORM_ENDPOINT} method="post" noValidate className="space-y-2">
               <p role="status" aria-live="polite" className="sr-only">
                 {statusMessage}
               </p>
@@ -510,10 +510,10 @@ export function ClosingCallFooter({
                     id="order-quantity"
                     name="quantity"
                     type="text"
-                    inputMode="numeric"
+                    inputMode="text"
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
-                    placeholder="1 property, 25 photos, or 2,500 sq ft"
+                    placeholder="e.g. 1 property, 25 photos, 2,500 sq ft, or a full flythrough"
                     className="min-h-[48px] w-full rounded-lg border border-line-strong bg-field px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   />
                 </div>

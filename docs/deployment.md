@@ -32,7 +32,7 @@ subpath.
 The only optional build-time variable is:
 
 ```bash
-VITE_FORM_ENDPOINT=https://formsubmit.co/ajax/your-address@example.com
+VITE_FORM_ENDPOINT=https://formsubmit.co/ajax/<formsubmit-token>
 ```
 
 It overrides the quote form's fallback endpoint. Vite embeds it at build time.

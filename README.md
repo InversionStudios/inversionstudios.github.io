@@ -73,10 +73,10 @@ public/assets/
 
 ## Quote form
 
-The quote form posts to FormSubmit at `inversionstudios75@gmail.com`. Set
+The quote form posts to FormSubmit using its opaque endpoint token. Set
 `VITE_FORM_ENDPOINT` to use another endpoint. FormSubmit delivers mail only
 after the inbox owner activates the address through the first message it
-sends.
+sends. See [docs/forms.md](docs/forms.md).
 
 ## Deploying
 

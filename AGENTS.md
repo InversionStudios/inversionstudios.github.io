@@ -28,7 +28,7 @@
 
 ## Gotchas
 
-- The quote form is in `OrdersSlides.tsx` and posts to FormSubmit at `inversionstudios75@gmail.com`. `VITE_FORM_ENDPOINT` overrides the endpoint. The recipient inbox must activate FormSubmit once; see `docs/forms.md`.
+- The quote form is in `OrdersSlides.tsx` and posts to FormSubmit with an opaque endpoint token, not the inbox address. `VITE_FORM_ENDPOINT` overrides the endpoint. The recipient inbox must activate FormSubmit once; see `docs/forms.md`.
 - Do not put the hero photo at the page top: the fixed 72px nav must not cover it. The hero has `pt-[72px]` and the picture starts below the bar.
 - Preserve the hero's portrait/landscape `<picture>` art direction and srcsets. Replacing them with one wide image causes mobile upscaling.
 - Keep video sources at least as wide as their rendered frame; the aerial MP4 is already a 1440x900 crop.

@@ -12,10 +12,13 @@ endpoint.
 ```ts
 const FORM_ENDPOINT =
   import.meta.env.VITE_FORM_ENDPOINT?.trim() ||
-  'https://formsubmit.co/ajax/inversionstudios75@gmail.com';
+  'https://formsubmit.co/ajax/5db1e702e4332e8571ab3e7c52e561c8';
 ```
 
-The recipient is `inversionstudios75@gmail.com`.
+`5db1e702e4332e8571ab3e7c52e561c8` is FormSubmit's opaque endpoint token
+for the studio inbox. Keep it in the form's `action` and in the fetch URL
+instead of the email address. Personal contact links elsewhere on the page may
+still use `mailto:`.
 
 `VITE_FORM_ENDPOINT` is a build-time Vite variable. When set, it replaces the
 FormSubmit URL without a code change. Vite only exposes variables prefixed with
@@ -28,10 +31,12 @@ activates it.
 
 1. Open the deployed site (or a build that points at the real endpoint).
 2. Fill the form with a valid email, choose at least one service, and submit.
-3. FormSubmit sends an activation email to `inversionstudios75@gmail.com`.
+3. FormSubmit sends an activation email to the studio inbox.
 4. Open that email in the recipient inbox and follow its activation link.
-5. Submit the form again and confirm the message arrives.
-6. Check spam or the FormSubmit dashboard if the activation mail is missing.
+5. FormSubmit issues the opaque token; use it in the endpoint instead of the
+   address.
+6. Submit the form again and confirm the message arrives.
+7. Check spam or the FormSubmit dashboard if the activation mail is missing.
 
 Until step 4 is complete, the request can leave the browser without a delivered
 email. Do not describe the form as live before the activation is confirmed.
@@ -76,11 +81,12 @@ assistive technology use standard checkbox behavior.
 
 If the studio address changes:
 
-1. Update the fallback endpoint in `OrdersSlides.tsx`.
-2. Update the visible `mailto:` links in `OrdersSlides.tsx`, `Footer.tsx` and
+1. Activate FormSubmit for the new inbox and copy its opaque token.
+2. Update the fallback endpoint in `OrdersSlides.tsx` to
+   `https://formsubmit.co/ajax/<new-token>`.
+3. Update the visible `mailto:` links in `OrdersSlides.tsx`, `Footer.tsx` and
    `HeroTitleSlide.tsx`.
-3. Update the contact address in `README.md`.
-4. Activate FormSubmit for the new inbox.
+4. Update the contact address in `README.md`.
 5. Submit a test message and confirm delivery.
 
 If you only need a temporary endpoint, set `VITE_FORM_ENDPOINT` in the build

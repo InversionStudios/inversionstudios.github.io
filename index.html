@@ -8,6 +8,8 @@
       name="description"
       content="Professional real estate photography, aerial drone shots, FPV cinematic flythroughs, and 3D mapping by Inversion Studios."
     />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
     <meta property="og:title" content="Inversion Studios Photography" />
     <meta
       property="og:description"
@@ -25,11 +27,23 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#2E3A67" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" href="/assets/brand/aperture.png" />
     <link
       rel="preload"
       as="image"
-      href="/assets/photos/sunset-breakwater.webp"
+      href="/assets/photos/sunset-breakwater-800.webp"
+      imagesrcset="/assets/photos/sunset-breakwater-800.webp 800w, /assets/photos/sunset-breakwater-1600.webp 1600w, /assets/photos/sunset-breakwater.webp 2400w"
+      imagesizes="100vw"
+      media="(min-width: 1024px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/photos/sunset-breakwater-portrait-480.webp"
+      imagesrcset="/assets/photos/sunset-breakwater-portrait-480.webp 480w, /assets/photos/sunset-breakwater-portrait-900.webp 900w"
+      imagesizes="100vw"
+      media="(max-width: 1023px)"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,9 +51,30 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-  </head>
-  <body class="bg-white text-[#111111] antialiased selection:bg-[#2E3A67] selection:text-white">
-    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var dark =
+            stored === 'dark' ||
+            (!stored &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+          if (dark) {
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0B0E14');
+          }
+        } catch (e) {}
+      })();
+      document.documentElement.classList.add('m-enter');
+      setTimeout(function () {
+        document.documentElement.classList.add('m-enter-done');
+      }, 700);
+    </script>
+  </head>
+  <body class="antialiased"></body>
 </html>

@@ -1,15 +1,11 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
 
-const STUDIO_EASE = [0.16, 1, 0.3, 1] as const;
-
-const DOLLHOUSE_SCAN_SRC = '/assets/photos/dollhouse-scan.png';
+const DOLLHOUSE_SCAN_SRC = '/assets/photos/dollhouse-scan.webp';
 
 function SweepingWireframeBackdrop() {
   const cols = 24;
   const rows = 20;
 
-  // Map normalized (u, v) in [0..1] into an organic S-curve terrain ribbon matching Our_creations_fe0c8b2b.png
   const projectPoint = (u: number, v: number): [number, number] => {
     const leftEdge =
       230 +
@@ -58,12 +54,12 @@ function SweepingWireframeBackdrop() {
     <svg
       viewBox="0 0 1120 760"
       preserveAspectRatio="xMidYMid slice"
-      className="h-full w-full pointer-events-none select-none"
+      className="pointer-events-none h-full w-full select-none"
       aria-hidden="true"
     >
       <g
         fill="none"
-        stroke="#2775BA"
+        stroke="var(--wire)"
         strokeWidth="1.2"
         strokeLinecap="round"
         opacity="0.82"
@@ -86,78 +82,48 @@ export default function MappingSlide() {
     <section
       id="3d-mapping"
       aria-labelledby="mapping-heading"
-      className="relative w-full min-h-[640px] lg:min-h-[760px] bg-white text-[#111111] overflow-hidden"
+      className="screen-section section-flush seam bg-page text-ink"
     >
-      {/* Sweeping Blue 3D Wireframe Surface Behind the Right Side */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.9, ease: STUDIO_EASE }}
-        className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[82%]"
-      >
-        <SweepingWireframeBackdrop />
-      </motion.div>
-
-      {/* Subtle Left White Readability Gradient Over Wireframe Edge */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/85 via-[28%] to-transparent to-[48%]"
-      />
-
-      {/* Foreground Content & Hovering 3D Dollhouse Scan */}
-      <div className="relative z-20 mx-auto flex max-w-[1440px] flex-col gap-10 px-6 py-20 sm:px-10 sm:py-24 lg:flex-row lg:items-center lg:justify-between lg:px-14 lg:py-24">
-        {/* Left Editorial Copy */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: STUDIO_EASE }}
-          className="max-w-md lg:self-start lg:pt-10 shrink-0"
-        >
-          <h2
-            id="mapping-heading"
-            className="text-[clamp(1.75rem,2.7vw,2.45rem)] font-medium tracking-[-0.02em] leading-[1.15] text-[#111111] text-balance"
-          >
+      <div className="wrap split-grid">
+        <div className="split-left">
+          <h2 id="mapping-heading" className="section-heading text-ink">
             3D scanning and mapping
           </h2>
-          <p className="mt-3 max-w-[30ch] text-[15px] font-normal leading-[1.48] text-[#222222] sm:text-base">
+          <p className="mt-4 max-w-[32ch] text-base font-normal leading-[1.5] text-soft">
             A new way for buyers to walk through a real estate property before
-            they visit
+            they visit.
           </p>
-        </motion.div>
-
-        {/* Right 3D Dollhouse Model */}
-        <div className="flex flex-1 flex-col items-center justify-center lg:items-end lg:pr-6">
-          <motion.div
-            initial={{ opacity: 0, y: 22, scale: 0.97 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: STUDIO_EASE }}
-            className="relative flex flex-col items-center"
+          <a
+            href="#how-we-work"
+            className="mt-5 inline-flex min-h-[44px] items-center text-sm font-medium text-accent-ink underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-base"
           >
-            <div className="perspective-float-3">
-              {!scanError ? (
-                <img
-                  src={DOLLHOUSE_SCAN_SRC}
-                  alt="3D architectural dollhouse scan of a multi-story home"
-                  referrerPolicy="no-referrer"
-                  onError={() => setScanError(true)}
-                  className="w-[330px] sm:w-[460px] lg:w-[560px] xl:w-[620px] h-auto object-contain select-none drop-shadow-[0_26px_32px_rgba(15,23,42,0.22)]"
-                />
-              ) : (
-                <div className="flex h-72 w-80 items-center justify-center rounded-2xl bg-slate-100 text-sm text-slate-500">
-                  3D Property Scan
-                </div>
-              )}
-            </div>
+            See how a scan fits the shoot
+          </a>
+        </div>
 
-            {/* Subtle Ground Shadow Synced With Float */}
-            <div
-              aria-hidden="true"
-              className="perspective-shadow-3 -mt-3 h-5 w-60 sm:w-72 rounded-full bg-slate-900/20 blur-lg"
+        <div className="split-right relative flex h-[min(54svh,460px)] w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface md:h-full lg:min-h-[420px]">
+          <div className="mapping-wire pointer-events-none absolute inset-0 opacity-70">
+            <SweepingWireframeBackdrop />
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,transparent_0%,var(--surface)_78%)]"
+          />
+          {!scanError ? (
+            <img
+              src={DOLLHOUSE_SCAN_SRC}
+              alt="3D architectural dollhouse scan of a multi-story home"
+              referrerPolicy="no-referrer"
+              width={1000}
+              height={1000}
+              onError={() => setScanError(true)}
+              className="relative z-10 h-auto max-h-[min(46svh,380px)] w-auto max-w-[86%] select-none object-contain drop-shadow-[0_26px_32px_rgba(15,23,42,0.22)]"
             />
-          </motion.div>
+          ) : (
+            <div className="relative z-10 flex h-64 w-72 items-center justify-center rounded-2xl bg-surface-2 text-sm text-muted">
+              3D Property Scan
+            </div>
+          )}
         </div>
       </div>
     </section>

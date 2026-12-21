@@ -19,6 +19,11 @@ Services covered on the page:
 - [Motion](https://motion.dev) for the small entrance and hover animations
 - [lucide-react](https://lucide.dev) for icons
 
+## Documentation
+
+Architecture, form setup, asset notes and deployment details live in
+[docs/README.md](docs/README.md).
+
 ## Getting started
 
 This project uses [Bun](https://bun.sh).
@@ -65,6 +70,13 @@ public/assets/
   gallery/                stills pulled from the footage
   images/                 how-we-work step photos
 ```
+
+## Quote form
+
+The quote form posts to FormSubmit at `inversionstudios75@gmail.com`. Set
+`VITE_FORM_ENDPOINT` to use another endpoint. FormSubmit delivers mail only
+after the inbox owner activates the address through the first message it
+sends.
 
 ## Deploying
 

@@ -5,13 +5,21 @@ import {
   AerialDroneSlide,
   FpvFlythroughsSlide,
 } from './components/CreationsDroneSlides';
-import Footer from './components/Footer';
 import HeroTitleSlide from './components/HeroTitleSlide';
 import MappingSlide from './components/MappingSlide';
 import Navbar, { type PageId } from './components/Navbar';
-import { HowWeWorkSlide, OrderFormSlide } from './components/OrdersSlides';
+import { ClosingCallFooter, HowWeWorkSlide } from './components/OrdersSlides';
 import PerspectivesSlide from './components/PerspectivesSlide';
 import SampleGalleryModal from './components/SampleGalleryModal';
+
+type Theme = 'light' | 'dark';
+
+function getInitialTheme(): Theme {
+  if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
+    return 'dark';
+  }
+  return 'light';
+}
 
 function scrollToSection(sectionId: string) {
   const el = document.getElementById(sectionId);
@@ -23,6 +31,29 @@ function scrollToSection(sectionId: string) {
 export default function App() {
   const [activeSection, setActiveSection] = useState<PageId>('home');
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const isDark = theme === 'dark';
+    root.classList.toggle('dark', isDark);
+    root.style.colorScheme = isDark ? 'dark' : 'light';
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', isDark ? '#0B0E14' : '#2E3A67');
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next: Theme = prev === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Storage can be unavailable in private mode; the toggle still works for this visit.
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,44 +91,34 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#111111]">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-[#2E3A67] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
-        >
-          Skip to content
-        </a>
+      <Navbar
+        currentPage={activeSection}
+        onNavigate={handleNavigate}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
-        <Navbar currentPage={activeSection} onNavigate={handleNavigate} />
-
-        <main id="main">
-          {/* Home Slides */}
-          <div id="home">
-            <HeroTitleSlide
-              onExplore={() => scrollToSection('perspectives')}
-              onOpenGallery={() => setIsGalleryOpen(true)}
-            />
-            <PerspectivesSlide />
-            <ColorGradingSlide />
-          </div>
-
-          {/* Our Creations Slides */}
-          <AerialDroneSlide />
-          <FpvFlythroughsSlide />
-          <MappingSlide />
-
-          {/* Orders Slides */}
-          <HowWeWorkSlide />
-          <OrderFormSlide />
-        </main>
-
-        <Footer onNavigate={handleNavigate} />
-
-        <SampleGalleryModal
-          isOpen={isGalleryOpen}
-          onClose={() => setIsGalleryOpen(false)}
+      <main id="main">
+        <HeroTitleSlide
+          onExplore={() => scrollToSection('perspectives')}
+          onOpenGallery={() => setIsGalleryOpen(true)}
         />
-      </div>
+        <PerspectivesSlide />
+        <ColorGradingSlide />
+
+        <AerialDroneSlide />
+        <FpvFlythroughsSlide />
+        <MappingSlide />
+
+        <HowWeWorkSlide />
+      </main>
+
+      <ClosingCallFooter onNavigate={handleNavigate} />
+
+      <SampleGalleryModal
+        isOpen={isGalleryOpen}
+        onClose={() => setIsGalleryOpen(false)}
+      />
     </MotionConfig>
   );
 }

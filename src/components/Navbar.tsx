@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 
 export type PageId = 'home' | 'creations' | 'orders';
 
 interface NavbarProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
 const NAV_ITEMS: { id: PageId; label: string }[] = [
@@ -14,7 +16,15 @@ const NAV_ITEMS: { id: PageId; label: string }[] = [
   { id: 'orders', label: 'Orders' },
 ];
 
-export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
+const PRIMARY_BUTTON =
+  'hover-lift min-h-[48px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg bg-accent px-5 py-3 text-sm font-medium text-white hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+
+export default function Navbar({
+  currentPage,
+  onNavigate,
+  theme,
+  onToggleTheme,
+}: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSelect = (page: PageId) => {
@@ -23,19 +33,23 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-black/[0.06]">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-6 sm:px-10 lg:px-14">
-        {/* Zone 1: Brand Title */}
+    <header className="nav fixed inset-x-0 top-0 z-50 w-full border-b border-line bg-page">
+      <a
+        href="#main"
+        className="sr-only text-sm focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+      >
+        Skip to photography
+      </a>
+      <div className="wrap flex h-[72px] items-center justify-between gap-6">
         <button
           type="button"
           onClick={() => handleSelect('home')}
-          className="text-left text-base font-semibold tracking-tight text-[#111111] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E3A67]"
+          className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap text-left text-sm font-semibold tracking-tight text-ink transition-colors hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           Inversion Studios
         </button>
 
-        {/* Zone 2: Navigation Links */}
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-8">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-8 md:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = currentPage === item.id;
             return (
@@ -44,17 +58,15 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E3A67] ${
-                  isActive
-                    ? 'text-[#111111]'
-                    : 'text-[#555555] hover:text-[#111111]'
+                className={`group relative inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                  isActive ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#2E3A67] transition-transform duration-200 origin-left ${
-                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  className={`absolute inset-x-0 bottom-2.5 h-[2px] origin-left bg-accent transition-transform duration-200 ${
+                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
               </button>
@@ -62,32 +74,55 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Primary Action + Mobile Menu Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={
+              theme === 'dark'
+                ? 'Switch to light theme'
+                : 'Switch to dark theme'
+            }
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-sm text-ink transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-[18px] w-[18px]" />
+            ) : (
+              <Moon className="h-[18px] w-[18px]" />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={() => handleSelect('orders')}
-            className="hidden md:inline-flex items-center justify-center rounded-md bg-[#2E3A67] px-4 py-2 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#222C52] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E3A67]"
+            className={`${PRIMARY_BUTTON} hidden md:inline-flex`}
           >
-            Request a Quote
+            Request a quote
           </button>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex md:hidden items-center justify-center h-11 w-11 rounded-md text-[#111111] hover:bg-black/5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2E3A67]"
+            aria-label={
+              mobileMenuOpen
+                ? 'Close navigation menu'
+                : 'Open navigation menu'
+            }
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-sm text-ink transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent md:hidden"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-black/[0.06] bg-white px-6 py-4">
-          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
+        <div className="menu-drop border-t border-line bg-page md:hidden">
+          <nav aria-label="Mobile Navigation" className="wrap flex flex-col gap-1 py-4">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPage === item.id;
               return (
@@ -96,10 +131,10 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   type="button"
                   onClick={() => handleSelect(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between rounded-md px-3 py-3 text-left text-sm font-medium transition-colors cursor-pointer ${
+                  className={`flex min-h-[48px] cursor-pointer items-center justify-between rounded-lg px-3 text-left text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#2E3A67]/[0.08] text-[#2E3A67]'
-                      : 'text-[#333333] hover:bg-black/[0.04]'
+                      ? 'bg-accent-tint text-accent-ink'
+                      : 'text-soft hover:bg-surface-2'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -109,9 +144,9 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleSelect('orders')}
-              className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#2E3A67] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#222C52] cursor-pointer"
+              className={`${PRIMARY_BUTTON} mt-2 inline-flex w-full`}
             >
-              Request a Quote
+              Request a quote
             </button>
           </nav>
         </div>

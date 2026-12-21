@@ -1,59 +1,44 @@
 import { useState, type ReactNode } from 'react';
-import { motion } from 'motion/react';
-import {
-  IsometricGridShadow,
-  WireframeMeshVisual,
-} from './PerspectiveVisuals';
+import { ArrowRight } from 'lucide-react';
+import { WireframeMeshVisual } from './PerspectiveVisuals';
 
 interface PerspectiveItem {
   id: string;
   label: string;
   imageSrc?: string;
   imageAlt?: string;
-  imageClassName?: string;
+  imageFit?: 'contain' | 'cover';
   fallbackVisual?: ReactNode;
-  floatClass: string;
-  shadowClass: string;
 }
 
 const PERSPECTIVES: PerspectiveItem[] = [
   {
     id: 'color-graded-photography',
     label: 'High-quality color-graded photography',
-    imageSrc: '/assets/gear/camera-sony.png',
-    imageAlt: 'Sony mirrorless camera in isometric angle for high-quality photography',
-    imageClassName: 'h-[210px] w-[210px]',
-    floatClass: 'perspective-float-0',
-    shadowClass: 'perspective-shadow-0',
+    imageSrc: '/assets/gear/camera-sony.webp',
+    imageAlt: 'Sony mirrorless camera used for real estate photography',
+    imageFit: 'contain',
   },
   {
     id: 'aerial-photography',
     label: 'Aerial photography from above',
-    imageSrc: '/assets/gear/drone-mavic.png',
+    imageSrc: '/assets/gear/drone-mavic.webp',
     imageAlt: 'Aerial photography quadcopter drone hovering',
-    imageClassName: 'h-[210px] w-[210px]',
-    floatClass: 'perspective-float-1',
-    shadowClass: 'perspective-shadow-1',
+    imageFit: 'contain',
   },
   {
     id: 'fpv-flythroughs',
     label: 'Indoor/Outdoor FPV cinematic flythroughs',
-    imageSrc: '/assets/gear/drone-fpv.png',
+    imageSrc: '/assets/gear/drone-fpv.webp',
     imageAlt: 'Cinewhoop FPV drone for indoor and outdoor flythroughs',
-    imageClassName: 'h-[210px] w-[210px]',
-    floatClass: 'perspective-float-2',
-    shadowClass: 'perspective-shadow-2',
+    imageFit: 'contain',
   },
   {
     id: '3d-mapping',
-    label: '3D Mapping',
+    label: '3D mapping and property scans',
     fallbackVisual: <WireframeMeshVisual />,
-    floatClass: 'perspective-float-3',
-    shadowClass: 'perspective-shadow-3',
   },
 ];
-
-const STUDIO_EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function PerspectivesSlide() {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
@@ -62,84 +47,62 @@ export default function PerspectivesSlide() {
     <section
       id="perspectives"
       aria-labelledby="perspectives-heading"
-      className="w-full bg-white py-20 sm:py-24 lg:py-28"
+      className="screen-section section-flush seam-sm bg-page text-ink"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
-        {/* Section Title & Lead */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: STUDIO_EASE }}
-          className="max-w-2xl"
-        >
-          <h2
-            id="perspectives-heading"
-            className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-medium tracking-[-0.02em] leading-[1.18] text-[#111111] text-balance"
-          >
-            Photography from all perspectives
+      <div className="wrap">
+        <div className="max-w-3xl">
+          <h2 id="perspectives-heading" className="section-heading text-ink">
+            Real estate photography from every angle
           </h2>
-          <p className="mt-2.5 max-w-[30ch] text-[15px] font-normal leading-[1.45] text-[#222222] sm:text-base">
-            Every angle you need for your real estate property
+          <p className="mt-3 max-w-[38ch] text-base font-normal leading-[1.5] text-soft">
+            Every perspective your property needs, from the ground to the air
+            and into a full 3D scan.
           </p>
-        </motion.div>
+        </div>
 
-        {/* 4-Column Hovering Showcase */}
-        <div className="mt-10 grid grid-cols-1 gap-12 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          {PERSPECTIVES.map((item, index) => (
-            <motion.article
-              key={item.id}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.55,
-                delay: index * 0.08,
-                ease: STUDIO_EASE,
-              }}
-              className="group flex flex-col items-start"
-            >
-              {/* Visual Hover Stage + Isometric Grid Shadow */}
-              <div className="relative flex w-full flex-col items-center justify-end pt-2">
-                <div
-                  className={`flex h-[195px] w-full items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-2 ${item.floatClass}`}
-                >
+        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-8 sm:gap-x-6 lg:grid-cols-4 lg:gap-8">
+          {PERSPECTIVES.map((item) => (
+            <article key={item.id} className="flex min-w-0 flex-col">
+              <h3 className="mb-3 max-w-[22ch] text-sm font-medium leading-[1.35] text-ink sm:text-base">
+                {item.label}
+              </h3>
+              <div className="aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface-2 p-3 sm:p-5 md:aspect-[4/3] lg:aspect-square">
+                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-surface">
                   {item.imageSrc && !failedImages[item.id] ? (
                     <img
                       src={item.imageSrc}
                       alt={item.imageAlt ?? item.label}
                       referrerPolicy="no-referrer"
+                      width={720}
+                      height={720}
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [item.id]: true }))
                       }
-                      className={`object-contain select-none drop-shadow-[0_14px_18px_rgba(15,23,42,0.16)] ${
-                        item.imageClassName ?? 'h-[195px] w-[195px]'
+                      className={`h-full w-full select-none ${
+                        item.imageFit === 'cover'
+                          ? 'object-cover'
+                          : 'object-contain p-2'
                       }`}
                     />
                   ) : (
                     item.fallbackVisual ?? (
-                      <div className="flex h-32 w-40 items-center justify-center rounded-xl bg-slate-100 text-xs text-slate-500">
-                        {item.label}
-                      </div>
+                      <span className="text-xs text-muted">{item.label}</span>
                     )
                   )}
                 </div>
-
-                {/* Isometric Grid + Cast Shadow Underneath */}
-                <div className="-mt-3 w-full">
-                  <IsometricGridShadow
-                    idSuffix={item.id}
-                    shadowClass={item.shadowClass}
-                  />
-                </div>
               </div>
-
-              {/* Caption */}
-              <p className="mt-3 max-w-[22ch] text-[14px] font-normal leading-[1.4] text-[#1a1a1a]">
-                {item.label}
-              </p>
-            </motion.article>
+            </article>
           ))}
+        </div>
+
+        <div className="mt-6">
+          <a
+            href="#our-creations"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-accent-ink underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-base"
+          >
+            See the aerial and FPV work
+            <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>

@@ -1,134 +1,128 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { ArrowRight, Pause, Play } from 'lucide-react';
 
-const STUDIO_EASE = [0.16, 1, 0.3, 1] as const;
-
-const AERIAL_DRONE_SRC = '/assets/gear/drone-mavic.png';
-const FPV_DRONE_SRC = '/assets/gear/drone-fpv.png';
 const AERIAL_VIDEO_SRC = '/assets/video/night-street-aerial.mp4';
 const AERIAL_POSTER_SRC = '/assets/video/night-street-aerial-poster.jpg';
 
-export function AerialDroneSlide() {
-  const [droneError, setDroneError] = useState(false);
-  const [videoError, setVideoError] = useState(false);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  const attemptPlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = true;
-    video.defaultMuted = true;
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Browser may defer playback until user interaction
-      });
-    }
-  };
+function usePrefersReducedMotion() {
+  const [prefers, setPrefers] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
   useEffect(() => {
-    attemptPlay();
-    const section = sectionRef.current;
-    if (!section || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            attemptPlay();
-          }
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = () => setPrefers(query.matches);
+    query.addEventListener('change', handleChange);
+    return () => query.removeEventListener('change', handleChange);
   }, []);
+
+  return prefers;
+}
+
+export function AerialDroneSlide() {
+  const [videoError, setVideoError] = useState(false);
+  const [videoPaused, setVideoPaused] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    const attemptPlay = () => {
+      video.muted = true;
+      video.defaultMuted = true;
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Playback may wait for a user gesture.
+        });
+      }
+    };
+
+    attemptPlay();
+  }, [prefersReducedMotion]);
 
   return (
     <section
-      ref={sectionRef}
       id="our-creations"
       aria-labelledby="aerial-heading"
-      className="relative w-full min-h-[680px] lg:min-h-[760px] bg-black text-white overflow-hidden"
+      className="screen-section section-flush border-t border-white/10 bg-[#0B0E14] text-white"
     >
-      {/* Right-aligned Night Overhead Video Blended Into Pure Black */}
-      <div className="absolute inset-y-0 right-0 w-full lg:w-[65%] bg-black overflow-hidden">
-        {!videoError ? (
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            poster={AERIAL_POSTER_SRC}
-            onCanPlay={attemptPlay}
-            onLoadedData={attemptPlay}
-            aria-label="Night aerial drone overhead street footage"
-            onError={() => setVideoError(true)}
-            className="h-full w-full object-cover object-[50%_22%] brightness-125 contrast-105"
-          >
-            <source src={AERIAL_VIDEO_SRC} type="video/mp4" />
-          </video>
-        ) : (
-          <img
-            src={AERIAL_POSTER_SRC}
-            alt="Night aerial drone overhead street view"
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-[50%_22%] brightness-125 contrast-105"
-          />
-        )}
-        <div
+      {!videoError && !prefersReducedMotion ? (
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster={AERIAL_POSTER_SRC}
           aria-hidden="true"
-          className="aerial-video-feather pointer-events-none absolute inset-0"
+          tabIndex={-1}
+          onError={() => setVideoError(true)}
+          className="layer aerial-layer absolute inset-0 z-0 h-full w-full object-cover object-[52%_22%] brightness-125 contrast-105"
+        >
+          <source src={AERIAL_VIDEO_SRC} type="video/mp4" />
+        </video>
+      ) : (
+        <img
+          src={AERIAL_POSTER_SRC}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          className="layer aerial-layer absolute inset-0 z-0 h-full w-full object-cover object-[52%_22%] brightness-125 contrast-105"
         />
-      </div>
+      )}
 
-      {/* Foreground Copy & Large Left-Anchored Flipped Aerial Drone */}
-      <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 pt-16 pb-16 sm:px-10 sm:pt-20 sm:pb-20 lg:px-14 lg:pt-24 lg:pb-24">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: STUDIO_EASE }}
-          className="max-w-2xl"
-        >
-          <h2
-            id="aerial-heading"
-            className="text-[clamp(1.85rem,3.1vw,2.75rem)] font-medium leading-[1.15] tracking-[-0.02em] text-balance text-white"
-          >
-            Aerial photography, when you need it
-          </h2>
-          <p className="mt-2.5 text-[15px] font-normal leading-[1.5] tracking-[0.005em] text-slate-200 sm:text-base">
-            Catch the overhead.
-          </p>
-        </motion.div>
-
-        {/* Large Right-Facing Aerial Drone Positioned Further Left */}
-        <motion.div
-          initial={{ opacity: 0, x: -32 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.1, ease: STUDIO_EASE }}
-          className="mt-2 sm:mt-4 flex items-center justify-start"
-        >
-          <div className="perspective-float-1 -ml-8 sm:-ml-16 lg:-ml-28 xl:-ml-36">
-            {!droneError ? (
-              <img
-                src={AERIAL_DRONE_SRC}
-                alt="Aerial photography quadcopter drone"
-                referrerPolicy="no-referrer"
-                onError={() => setDroneError(true)}
-                className="w-[380px] sm:w-[520px] lg:w-[660px] xl:w-[740px] h-auto object-contain select-none -scale-x-100 drop-shadow-[0_28px_36px_rgba(0,0,0,0.85)]"
-              />
-            ) : (
-              <div className="h-64 w-80 rounded-xl bg-white/[0.04]" />
-            )}
+      <div className="wrap relative z-10">
+        <div className="flex items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2 id="aerial-heading" className="section-heading text-white">
+              Aerial photography, when you need it
+            </h2>
+            <p className="mt-3 max-w-[42ch] text-base font-normal leading-[1.5] tracking-[0.005em] text-slate-200">
+              Overhead shot of the property, the lot and the surrounding
+              neighborhood.
+            </p>
           </div>
-        </motion.div>
+          {!videoError && !prefersReducedMotion && (
+            <button
+              type="button"
+              onClick={() => {
+                const video = videoRef.current;
+                if (!video) return;
+                if (video.paused) {
+                  video.play().then(() => setVideoPaused(false)).catch(() => {});
+                } else {
+                  video.pause();
+                  setVideoPaused(true);
+                }
+              }}
+              aria-label={videoPaused ? 'Play aerial video' : 'Pause aerial video'}
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/30 bg-black/35 text-white backdrop-blur-sm hover:bg-black/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              {videoPaused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          )}
+        </div>
+
+        <div>
+          <a
+            href="#fpv-flythroughs"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-white underline decoration-white/35 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+          >
+            See the FPV flythroughs
+            <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -157,15 +151,14 @@ const FPV_CLIPS: FpvClip[] = [
 ];
 
 export function FpvFlythroughsSlide() {
-  const [fpvError, setFpvError] = useState(false);
   const [failedVideos, setFailedVideos] = useState<Record<number, boolean>>({});
   const [activeClipIndex, setActiveClipIndex] = useState(0);
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const playClip = (index: number, restart = false) => {
     const video = videoRefs.current[index];
-    if (!video) return;
+    if (!video || prefersReducedMotion) return;
     video.muted = true;
     video.defaultMuted = true;
     if (restart) {
@@ -174,30 +167,15 @@ export function FpvFlythroughsSlide() {
     const playPromise = video.play();
     if (playPromise !== undefined) {
       playPromise.catch(() => {
-        // Browser may defer playback until user interaction
+        // Playback may wait for a user gesture.
       });
     }
   };
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     playClip(activeClipIndex);
-    const section = sectionRef.current;
-    if (!section || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            playClip(activeClipIndex);
-          }
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, [activeClipIndex]);
+  }, [activeClipIndex, prefersReducedMotion]);
 
   const switchToClip = (nextIndex: number) => {
     setActiveClipIndex(nextIndex);
@@ -212,75 +190,50 @@ export function FpvFlythroughsSlide() {
     switchToClip(nextIndex);
   };
 
+  const renderedIndices = prefersReducedMotion
+    ? [activeClipIndex]
+    : FPV_CLIPS.map((_, index) => index);
+
   return (
     <section
-      ref={sectionRef}
+      id="fpv-flythroughs"
       aria-labelledby="fpv-heading"
-      className="w-full bg-white text-[#111111] overflow-hidden"
+      className="screen-section section-flush seam bg-page text-ink"
     >
-      <div className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-24 lg:px-14 lg:py-28">
-        {/* Top-Left Editorial Headline */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: STUDIO_EASE }}
-          className="max-w-xl"
-        >
-          <h2
-            id="fpv-heading"
-            className="text-[clamp(1.65rem,2.6vw,2.35rem)] font-medium tracking-[-0.02em] leading-[1.18] text-[#111111] text-balance"
-          >
-            FPV shots and flythroughs
+      <div className="wrap">
+        <div className="max-w-xl">
+          <h2 id="fpv-heading" className="section-heading text-ink">
+            FPV drone flythroughs
           </h2>
-          <p className="mt-2.5 max-w-[38ch] text-[15px] font-normal leading-[1.45] text-[#222222] sm:text-base">
+          <p className="mt-3 max-w-[44ch] text-base font-normal leading-[1.5] text-soft">
             Cinematic flythroughs and high-speed runs through tight gaps for an
-            immersive shot
+            immersive shot.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Large Left-Anchored Flipped FPV Drone Overlapping Enlarged Video Frame */}
-        <div className="mt-10 sm:mt-14 relative flex flex-col items-center lg:flex-row lg:items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -32 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, delay: 0.08, ease: STUDIO_EASE }}
-            className="relative z-20 mb-2 flex items-center justify-start self-start lg:self-auto -ml-10 sm:-ml-16 lg:-ml-36 xl:-ml-44 lg:-mr-28 shrink-0"
-          >
-            <div className="perspective-float-2">
-              {!fpvError ? (
-                <img
-                  src={FPV_DRONE_SRC}
-                  alt="Cinewhoop FPV drone for indoor and outdoor flythroughs"
-                  referrerPolicy="no-referrer"
-                  onError={() => setFpvError(true)}
-                  className="w-[340px] sm:w-[460px] lg:w-[540px] xl:w-[600px] h-auto object-contain select-none -scale-x-100 drop-shadow-[0_24px_30px_rgba(15,23,42,0.22)]"
-                />
-              ) : (
-                <div className="h-56 w-72 rounded-xl bg-slate-100" />
-              )}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.985 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: STUDIO_EASE }}
-            className="relative z-10 w-full flex-1 max-w-[1040px] aspect-[16/9] overflow-hidden rounded-2xl bg-[#F4F5F7] shadow-[0_20px_48px_rgba(15,23,42,0.14)]"
-          >
-            {FPV_CLIPS.map((clip, index) => {
+        <div className="flex w-full">
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_20px_48px_rgba(15,23,42,0.14)] sm:aspect-[4/3] lg:aspect-[2/1]">
+            {renderedIndices.map((index) => {
+              const clip = FPV_CLIPS[index];
               const isActive = index === activeClipIndex;
               return (
                 <div
                   key={clip.id}
-                  aria-hidden={!isActive}
-                  className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                    isActive ? 'z-20 opacity-100' : 'z-10 opacity-0 pointer-events-none'
+                  aria-hidden={!isActive || undefined}
+                  className={`fpv-clip absolute inset-0 ${
+                    isActive
+                      ? 'z-20 opacity-100'
+                      : 'pointer-events-none z-10 opacity-0'
                   }`}
                 >
-                  {!failedVideos[index] ? (
+                  {prefersReducedMotion ? (
+                    <img
+                      src={clip.posterSrc}
+                      alt={clip.label}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover object-center"
+                    />
+                  ) : !failedVideos[index] ? (
                     <video
                       ref={(el) => {
                         videoRefs.current[index] = el;
@@ -288,7 +241,7 @@ export function FpvFlythroughsSlide() {
                       autoPlay={isActive}
                       muted
                       playsInline
-                      preload="auto"
+                      preload="none"
                       poster={clip.posterSrc}
                       onCanPlay={() => {
                         if (isActive) playClip(index);
@@ -314,7 +267,6 @@ export function FpvFlythroughsSlide() {
               );
             })}
 
-            {/* Subtle Bottom Scrim & Clip Switcher */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-t from-black/45 to-transparent"
@@ -322,7 +274,7 @@ export function FpvFlythroughsSlide() {
             <div
               role="group"
               aria-label="FPV video clip selector"
-              className="absolute bottom-3 right-4 z-30 flex items-center gap-1"
+              className="absolute bottom-2 right-3 z-30 flex items-center gap-1"
             >
               {FPV_CLIPS.map((clip, index) => {
                 const isActive = index === activeClipIndex;
@@ -333,18 +285,20 @@ export function FpvFlythroughsSlide() {
                     onClick={() => switchToClip(index)}
                     aria-label={`Play ${clip.label}`}
                     aria-pressed={isActive}
-                    className="flex h-10 items-center px-1.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-white rounded"
+                    className="flex h-11 cursor-pointer items-center rounded-lg px-2 focus-visible:outline-2 focus-visible:outline-white"
                   >
                     <span
-                      className={`block h-[3px] rounded-full transition-all duration-300 ${
-                        isActive ? 'w-8 bg-white' : 'w-4 bg-white/55 hover:bg-white/85'
+                      className={`block h-[3px] rounded-full transition-colors duration-200 ${
+                        isActive
+                          ? 'w-8 bg-white'
+                          : 'w-4 bg-white/55 hover:bg-white/85'
                       }`}
                     />
                   </button>
                 );
               })}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

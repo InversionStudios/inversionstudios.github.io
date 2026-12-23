@@ -10,6 +10,7 @@ import MappingSlide from './components/MappingSlide';
 import Navbar, { type PageId } from './components/Navbar';
 import { ClosingCallFooter, HowWeWorkSlide } from './components/OrdersSlides';
 import PerspectivesSlide from './components/PerspectivesSlide';
+import PhotoStorySlide from './components/PhotoStorySlide';
 import SampleGalleryModal from './components/SampleGalleryModal';
 
 type Theme = 'light' | 'dark';
@@ -85,7 +86,7 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    const targetId = page === 'creations' ? 'our-creations' : 'how-we-work';
+    const targetId = page === 'creations' ? 'our-creations' : 'orders';
     scrollToSection(targetId);
   };
 
@@ -103,6 +104,7 @@ export default function App() {
           onExplore={() => scrollToSection('perspectives')}
           onOpenGallery={() => setIsGalleryOpen(true)}
         />
+        <PhotoStorySlide />
         <PerspectivesSlide />
         <ColorGradingSlide />
 

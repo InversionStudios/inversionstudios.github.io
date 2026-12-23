@@ -85,6 +85,14 @@ export default function HeroTitleSlide({
               Browse the photograph gallery
             </button>
           </div>
+
+          <div
+            aria-hidden="true"
+            className="hero-scroll-cue hero-enter hero-enter-4 mt-8 hidden items-center gap-3 text-sm text-muted lg:flex"
+          >
+            <span>Scroll to explore</span>
+            <span className="h-px w-10 bg-line-strong" />
+          </div>
         </div>
       </div>
     </section>

@@ -50,7 +50,7 @@ export function AerialDroneSlide() {
     <section
       id="our-creations"
       aria-labelledby="aerial-heading"
-      className="screen-section section-flush border-t border-white/10 bg-[#0B0E14] text-white"
+      className="screen-section section-flush seam border-t border-white/10 bg-[#0B0E14] text-white"
     >
       {!videoError && !prefersReducedMotion ? (
         <video
@@ -117,7 +117,7 @@ export function AerialDroneSlide() {
         <div>
           <a
             href="#fpv-flythroughs"
-            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-white underline decoration-white/35 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-base"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-white/50 bg-[#0B0E14]/85 px-5 text-sm font-medium text-white underline decoration-white/45 underline-offset-4 transition-colors hover:bg-[#0B0E14] hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-fit sm:justify-start"
           >
             See the FPV flythroughs
             <ArrowRight className="h-4 w-4" />

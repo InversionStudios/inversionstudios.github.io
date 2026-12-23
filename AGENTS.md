@@ -33,4 +33,5 @@
 - Preserve the hero's portrait/landscape `<picture>` art direction and srcsets. Replacing them with one wide image causes mobile upscaling.
 - Keep video sources at least as wide as their rendered frame; the aerial MP4 is already a 1440x900 crop.
 - `.screen-section`, `.section-flush`, `.seam*` and `.split-grid` are deliberate layout contracts across breakpoints. Check 1440, 1024, 820, 768 and 390 before changing them.
+- `PhotoStorySlide` mounts the `photo-chapters` moment from `public/assets/moments/`. Keep its `data-moment` markup and the loader files together; it intentionally holds for three screens.
 - `.taste-skill/` is local checker output; leave it untracked.

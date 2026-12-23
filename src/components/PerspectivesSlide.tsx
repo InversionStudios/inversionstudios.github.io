@@ -5,6 +5,7 @@ import { WireframeMeshVisual } from './PerspectiveVisuals';
 interface PerspectiveItem {
   id: string;
   label: string;
+  href: string;
   imageSrc?: string;
   imageAlt?: string;
   imageFit?: 'contain' | 'cover';
@@ -14,6 +15,7 @@ interface PerspectiveItem {
 const PERSPECTIVES: PerspectiveItem[] = [
   {
     id: 'color-graded-photography',
+    href: '#color-grading',
     label: 'High-quality color-graded photography',
     imageSrc: '/assets/gear/camera-sony.webp',
     imageAlt: 'Sony mirrorless camera used for real estate photography',
@@ -21,6 +23,7 @@ const PERSPECTIVES: PerspectiveItem[] = [
   },
   {
     id: 'aerial-photography',
+    href: '#our-creations',
     label: 'Aerial photography from above',
     imageSrc: '/assets/gear/drone-mavic.webp',
     imageAlt: 'Aerial photography quadcopter drone hovering',
@@ -28,6 +31,7 @@ const PERSPECTIVES: PerspectiveItem[] = [
   },
   {
     id: 'fpv-flythroughs',
+    href: '#fpv-flythroughs',
     label: 'Indoor/Outdoor FPV cinematic flythroughs',
     imageSrc: '/assets/gear/drone-fpv.webp',
     imageAlt: 'Cinewhoop FPV drone for indoor and outdoor flythroughs',
@@ -35,6 +39,7 @@ const PERSPECTIVES: PerspectiveItem[] = [
   },
   {
     id: '3d-mapping',
+    href: '#3d-mapping',
     label: '3D mapping and property scans',
     fallbackVisual: <WireframeMeshVisual />,
   },
@@ -62,11 +67,15 @@ export default function PerspectivesSlide() {
 
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-8 sm:gap-x-6 lg:grid-cols-4 lg:gap-8">
           {PERSPECTIVES.map((item) => (
-            <article key={item.id} className="flex min-w-0 flex-col">
+            <a
+              key={item.id}
+              href={item.href}
+              className="hover-lift group flex min-w-0 flex-col rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
               <h3 className="mb-3 max-w-[22ch] text-sm font-medium leading-[1.35] text-ink sm:text-base">
                 {item.label}
               </h3>
-              <div className="aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface-2 p-3 sm:p-5 md:aspect-[4/3] lg:aspect-square">
+              <div className="aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface-2 p-3 sm:p-5 md:aspect-[4/3] lg:aspect-[4/5]">
                 <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-surface">
                   {item.imageSrc && !failedImages[item.id] ? (
                     <img
@@ -78,7 +87,7 @@ export default function PerspectivesSlide() {
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [item.id]: true }))
                       }
-                      className={`h-full w-full select-none ${
+                      className={`media-zoom h-full w-full select-none ${
                         item.imageFit === 'cover'
                           ? 'object-cover'
                           : 'object-contain p-2'
@@ -91,7 +100,7 @@ export default function PerspectivesSlide() {
                   )}
                 </div>
               </div>
-            </article>
+            </a>
           ))}
         </div>
 

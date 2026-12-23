@@ -21,6 +21,7 @@ public/assets/
   gallery/ gallery stills used by the modal and closing section
   gear/    camera and drone cut-outs
   images/  how-we-work step photos
+  moments/ the photo-chapters moment loader, library and styles
   photos/  hero, harbor, portrait crops and the 3D scan
   video/   aerial footage, FPV clips and posters
 ```

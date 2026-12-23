@@ -90,17 +90,17 @@ export function HowWeWorkSlide() {
     <section
       id="how-we-work"
       aria-labelledby="how-we-work-heading"
-      className="screen-section section-flush work-band text-ink"
+      className="screen-section section-flush work-band text-white"
     >
       <div className="wrap">
         <h2
           id="how-we-work-heading"
-          className="section-heading text-ink"
+          className="section-heading text-white"
         >
           How the photo shoot works
         </h2>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 md:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-6 sm:gap-5 md:grid-cols-4">
           {WORKFLOW_STEPS.map((step, index) => {
             const placement = ['at-left', 'at-right', 'at-low', 'at-left'][index];
             return (
@@ -109,7 +109,7 @@ export function HowWeWorkSlide() {
                 className="hover-lift group flex flex-col gap-3 rounded-xl border border-line bg-page p-3 shadow-[0_8px_24px_rgba(15,23,42,0.06)] sm:p-4 md:col-span-2 lg:flex-row lg:items-stretch lg:gap-5"
               >
                 <div
-                  className={`aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg bg-surface md:aspect-auto md:h-[140px] ${
+                  className={`aspect-[3/2] w-full shrink-0 overflow-hidden rounded-lg bg-surface md:aspect-auto md:h-[140px] ${
                     index === 0 || index === 3
                       ? 'at-left'
                       : index === 1
@@ -141,7 +141,7 @@ export function HowWeWorkSlide() {
                   <h3 className="mb-1.5 text-sm font-semibold leading-[1.3] text-ink sm:text-base lg:text-lg">
                     {step.title}
                   </h3>
-                  <p className="text-sm font-normal leading-[1.45] text-soft sm:text-base">
+                  <p className="text-pretty text-sm font-normal leading-[1.45] text-soft sm:text-base">
                     {step.description}
                   </p>
                 </div>
@@ -325,18 +325,6 @@ export function ClosingCallFooter({
               inversionstudios75@gmail.com
             </a>
           </p>
-          <div className="mt-5 overflow-hidden rounded-xl border border-line bg-surface">
-            <img
-              src="/assets/gallery/breakwater-graded.jpg"
-              srcSet="/assets/gallery/breakwater-graded-800.jpg 800w, /assets/gallery/breakwater-graded.jpg 1280w"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              alt="Color-graded sunset photograph over the stone breakwater"
-              referrerPolicy="no-referrer"
-              width={1280}
-              height={1280}
-              className="h-[170px] w-full object-cover object-center lg:h-[min(25vh,220px)]"
-            />
-          </div>
         </div>
 
         <div className="split-right rounded-xl border border-line bg-surface p-5 shadow-[0_12px_36px_rgba(15,23,42,0.07)] sm:p-6">

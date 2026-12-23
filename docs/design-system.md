@@ -77,6 +77,15 @@ Do not simplify them away without rechecking rhythm at every target width.
 Splits are top-aligned, text left and visual right. Keep them edge to edge on the
 container.
 
+### The photo story
+
+`PhotoStorySlide` is the page's held `photo-chapters` moment. It is three
+screens tall while live, with a sticky one-screen stage; the loader in
+`public/assets/moments/` links the moment CSS and mounts it from
+`[data-moment="photo-chapters"]`. Reduced motion and short screens fall back to
+the chapters standing side by side. Do not rename its `mo-ph__*` classes or
+`data-moment` attributes.
+
 ### `.hero-photo`, `.aerial-layer`, `.mapping-wire`
 
 These are masked media treatments. The masks differ on phone and desktop. Keep

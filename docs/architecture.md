@@ -22,6 +22,7 @@ POST to FormSubmit.
 1. `Navbar`
 2. `main#main`
    - `HeroTitleSlide`
+   - `PhotoStorySlide` (the held `photo-chapters` moment)
    - `PerspectivesSlide`
    - `ColorGradingSlide`
    - `AerialDroneSlide`
@@ -41,7 +42,7 @@ There is no router. `Navbar` reports a `PageId` of `home`, `creations` or
 
 - `home` -> top of the page
 - `creations` -> `#our-creations`
-- `orders` -> `#how-we-work`
+- `orders` -> `#orders` (the quote form)
 
 `App` also tracks the active section from scroll position and passes it back to
 the navbar. Navigation is therefore state plus anchor scrolling, not URL-based
@@ -105,6 +106,8 @@ All state is client-side:
 - `PerspectivesSlide` and `MappingSlide`: image error fallbacks.
 - `OrdersSlides`: quote fields, selected services, validation, submit status
   and sent-order summary.
+- `PhotoStorySlide`: mounts the `photo-chapters` moment loader once; the
+  moment itself keeps its scroll state in the DOM.
 - `SampleGalleryModal`: selected filter, lightbox item and focus handling.
 
 No state is persisted except the theme.

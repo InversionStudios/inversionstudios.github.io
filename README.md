@@ -56,7 +56,7 @@ src/
     HeroTitleSlide.tsx    opening photo and calls to action
     PerspectivesSlide.tsx the four services, with gear illustrations
     ColorGradingSlide.tsx drag-to-compare before/after editor
-    CreationsDroneSlides.tsx aerial and FPV video sections
+    CreationsDroneSlides.tsx aerial and FPV video showcase
     MappingSlide.tsx      3D scan section with a wireframe backdrop
     OrdersSlides.tsx      how-we-work steps and the quote form
     SampleGalleryModal.tsx filterable sample photo gallery

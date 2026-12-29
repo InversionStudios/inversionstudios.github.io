@@ -13,7 +13,7 @@ interface StoryChapter {
 
 const CHAPTERS: StoryChapter[] = [
   {
-    title: 'On the water',
+    title: 'On the Water',
     lines: 'The view from the property, graded for the light at the end of the day.',
     src: '/assets/photos/harbor-dusk.webp',
     alt: 'Harbor at dusk with boats and mountains',
@@ -21,7 +21,7 @@ const CHAPTERS: StoryChapter[] = [
     height: 1600,
   },
   {
-    title: 'Along the shore',
+    title: 'Along the Shore',
     lines: 'The coastline, the light and the details that place the property.',
     src: '/assets/gallery/breakwater-story.webp',
     alt: 'Sunset over the stone breakwater',
@@ -29,11 +29,11 @@ const CHAPTERS: StoryChapter[] = [
     height: 1100,
   },
   {
-    title: 'From the air',
+    title: 'From the Air',
     lines: 'The lot, the roof and the approach in one frame.',
-    src: '/assets/video/night-street-aerial-poster.jpg',
-    alt: 'Aerial view over a city street at night',
-    width: 1440,
+    src: '/assets/photos/coast-cove.webp',
+    alt: 'Aerial view of a green coastal cove and cliffs',
+    width: 1600,
     height: 900,
   },
 ];
@@ -58,7 +58,7 @@ export default function PhotoStorySlide() {
       <div className="wrap mo-ph">
         <div className="mo-ph__head">
           <h2 id="photo-story-heading" className="section-heading text-ink">
-            Real estate photography, three ways
+            Real Estate Photography, 3 Ways
           </h2>
           <p className="text-base font-normal leading-[1.5] text-soft">
             The same shoot, read from the water, the shore and the air. Scroll
@@ -68,7 +68,7 @@ export default function PhotoStorySlide() {
             href="#perspectives"
             className="inline-flex min-h-[44px] w-fit items-center text-sm font-medium text-accent-ink underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-base"
           >
-            See the full service list
+            See the Full Service List
           </a>
         </div>
 
@@ -83,6 +83,8 @@ export default function PhotoStorySlide() {
                   alt={chapter.alt}
                   width={chapter.width}
                   height={chapter.height}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
               </figure>

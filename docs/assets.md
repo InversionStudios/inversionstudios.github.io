@@ -22,7 +22,7 @@ public/assets/
   gear/    camera and drone cut-outs
   images/  how-we-work step photos
   moments/ the photo-chapters moment loader, library and styles
-  photos/  hero, harbor, portrait crops and the 3D scan
+  photos/  hero, harbor, coastal and city aerial photos, portrait crops and the 3D scan
   video/   aerial footage, FPV clips and posters
 ```
 
@@ -47,7 +47,7 @@ vertical, the desktop mask fades the photo in from the left.
 
 | File | Size | Use |
 | --- | --- | --- |
-| `night-street-aerial.mp4` | 1440x900, 32.6s | Full-bleed aerial background |
+| `night-street-aerial.mp4` | 1440x900, 32.6s | Aerial clip in the combined showcase |
 | `night-street-aerial-poster.jpg` | 1440x900 | Reduced-motion/error fallback |
 | `night-avenue-clip.mp4` | 960x540, 14s | FPV clip |
 | `city-ascent-clip.mp4` | 960x540, 14s | FPV clip |
@@ -58,8 +58,9 @@ frame. The FPV card spans the container at desktop; its 960px clips are already
 near the useful limit there, so do not enlarge that frame without higher-
 resolution sources.
 
-Videos are muted, inline and loop where appropriate. The aerial video has an
-explicit pause/play control. Reduced-motion users get posters instead.
+Videos are muted and inline. The combined showcase has one active clip at a
+time, clip indicators and an explicit pause/play control. Reduced-motion users
+get posters instead.
 
 ## Optimizing a raster image
 

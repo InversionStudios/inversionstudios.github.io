@@ -12,6 +12,8 @@ interface SamplePhoto {
   title: string;
   category: Exclude<GalleryCategory, 'All'>;
   subtitle: string;
+  width: number;
+  height: number;
   featured?: boolean;
 }
 
@@ -22,7 +24,27 @@ const SAMPLE_PHOTOS: SamplePhoto[] = [
     title: 'Sunset Breakwater',
     category: 'Landscape',
     subtitle: 'Pink and amber sky over calm ocean water',
+    width: 2400,
+    height: 1801,
     featured: true,
+  },
+  {
+    id: 'coast-cove',
+    src: '/assets/photos/coast-cove.webp',
+    title: 'Coastal Cove',
+    category: 'Aerial & FPV',
+    subtitle: 'Green cliffs wrapping a quiet turquoise cove',
+    width: 1600,
+    height: 900,
+  },
+  {
+    id: 'city-dusk',
+    src: '/assets/photos/city-dusk.webp',
+    title: 'City at Dusk',
+    category: 'Aerial & FPV',
+    subtitle: 'Neighborhood lights coming on from above',
+    width: 1600,
+    height: 900,
   },
   {
     id: 'midnight-avenue',
@@ -30,20 +52,8 @@ const SAMPLE_PHOTOS: SamplePhoto[] = [
     title: 'Midnight Avenue',
     category: 'Aerial & FPV',
     subtitle: 'Top-down night flight over a city street',
-  },
-  {
-    id: 'city-lights',
-    src: '/assets/gallery/city-lights.jpg',
-    title: 'City Lights',
-    category: 'Aerial & FPV',
-    subtitle: 'Rising toward the distant skyline',
-  },
-  {
-    id: 'night-boulevard',
-    src: '/assets/gallery/night-boulevard.jpg',
-    title: 'Night Boulevard',
-    category: 'Aerial & FPV',
-    subtitle: 'A long, lit avenue seen from above',
+    width: 960,
+    height: 540,
   },
   {
     id: 'harbor-dusk',
@@ -51,6 +61,8 @@ const SAMPLE_PHOTOS: SamplePhoto[] = [
     title: 'Harbor at Dusk',
     category: 'Landscape',
     subtitle: 'Boats resting beneath the evening hills',
+    width: 1600,
+    height: 1600,
   },
   {
     id: 'breakwater-graded',
@@ -58,6 +70,8 @@ const SAMPLE_PHOTOS: SamplePhoto[] = [
     title: 'Breakwater, Graded',
     category: 'Color Graded',
     subtitle: 'Warm, high-contrast edit of the sunset pier',
+    width: 1280,
+    height: 1280,
   },
 ];
 
@@ -67,6 +81,38 @@ const CATEGORIES: GalleryCategory[] = [
   'Aerial & FPV',
   'Color Graded',
 ];
+
+const CATEGORY_TO_SLUG: Record<GalleryCategory, string> = {
+  All: 'all',
+  Landscape: 'landscape',
+  'Aerial & FPV': 'aerial-fpv',
+  'Color Graded': 'color-graded',
+};
+
+const SLUG_TO_CATEGORY: Record<string, GalleryCategory> = {
+  all: 'All',
+  landscape: 'Landscape',
+  'aerial-fpv': 'Aerial & FPV',
+  'color-graded': 'Color Graded',
+};
+
+function getInitialCategory(): GalleryCategory {
+  if (typeof window === 'undefined') return 'All';
+  const slug = new URLSearchParams(window.location.search).get('category') ?? '';
+  return SLUG_TO_CATEGORY[slug] ?? 'All';
+}
+
+function getInitialLightboxIndex(category: GalleryCategory): number | null {
+  if (typeof window === 'undefined') return null;
+  const photoId = new URLSearchParams(window.location.search).get('photo');
+  if (!photoId) return null;
+  const photos =
+    category === 'All'
+      ? SAMPLE_PHOTOS
+      : SAMPLE_PHOTOS.filter((photo) => photo.category === category);
+  const index = photos.findIndex((photo) => photo.id === photoId);
+  return index >= 0 ? index : null;
+}
 
 interface SampleGalleryModalProps {
   isOpen: boolean;
@@ -78,12 +124,16 @@ export default function SampleGalleryModal({
   onClose,
 }: SampleGalleryModalProps) {
   const [selectedCategory, setSelectedCategory] =
-    useState<GalleryCategory>('All');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+    useState<GalleryCategory>(getInitialCategory);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(() =>
+    getInitialLightboxIndex(selectedCategory)
+  );
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const backButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const lastLightboxIndexRef = useRef<number | null>(null);
 
   const filteredPhotos = useMemo(() => {
     if (selectedCategory === 'All') return SAMPLE_PHOTOS;
@@ -122,6 +172,11 @@ export default function SampleGalleryModal({
         if (!focusables || focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
+        if (!dialogRef.current?.contains(document.activeElement)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+          return;
+        }
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last.focus();
@@ -163,6 +218,51 @@ export default function SampleGalleryModal({
     isOpen && lightboxIndex !== null
       ? filteredPhotos[lightboxIndex] ?? null
       : null;
+  const lightboxOpen = lightboxIndex !== null;
+
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    params.set('gallery', '1');
+    if (selectedCategory === 'All') {
+      params.delete('category');
+    } else {
+      params.set('category', CATEGORY_TO_SLUG[selectedCategory]);
+    }
+    if (activeLightboxPhoto) {
+      params.set('photo', activeLightboxPhoto.id);
+    } else {
+      params.delete('photo');
+    }
+    const search = params.toString();
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}?${search}${window.location.hash}`
+    );
+  }, [isOpen, selectedCategory, activeLightboxPhoto]);
+
+  useEffect(() => {
+    if (lightboxOpen && lightboxIndex !== null) {
+      lastLightboxIndexRef.current = lightboxIndex;
+    }
+  }, [lightboxOpen, lightboxIndex]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      lastLightboxIndexRef.current = null;
+      return;
+    }
+    if (lightboxOpen) {
+      backButtonRef.current?.focus();
+    } else if (lastLightboxIndexRef.current !== null) {
+      const target = dialogRef.current?.querySelector<HTMLElement>(
+        `[data-photo-index="${lastLightboxIndexRef.current}"]`
+      );
+      target?.focus();
+      lastLightboxIndexRef.current = null;
+    }
+  }, [isOpen, lightboxOpen]);
 
   return (
     <AnimatePresence>
@@ -177,14 +277,14 @@ export default function SampleGalleryModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: STUDIO_EASE }}
-          className="fixed inset-0 z-50 flex flex-col bg-[#0B0E14]/96 text-white backdrop-blur-md"
+          className="safe-top fixed inset-0 z-50 flex flex-col bg-[#0B0E14]/96 text-white backdrop-blur-md"
         >
           {/* Top Gallery Bar */}
           <div className="border-b border-white/10">
             <div className="wrap flex flex-wrap items-center justify-between gap-4 py-4">
               <div className="flex items-baseline gap-3">
-                <h2 className="text-lg font-semibold tracking-tight text-white">
-                  Photograph gallery
+                <h2 className="text-balance text-lg font-semibold tracking-tight text-white">
+                  Photograph Gallery
                 </h2>
                 <span className="text-xs tabular-nums text-slate-300">
                   {filteredPhotos.length}{' '}
@@ -196,11 +296,12 @@ export default function SampleGalleryModal({
                 {activeLightboxPhoto && (
                   <button
                     type="button"
+                    ref={backButtonRef}
                     onClick={() => setLightboxIndex(null)}
                     className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 px-3.5 py-2 text-sm font-medium text-slate-100 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <ArrowLeft className="h-4 w-4" />
-                    <span>Back to grid</span>
+                    <span>Back to Grid</span>
                   </button>
                 )}
 
@@ -219,7 +320,7 @@ export default function SampleGalleryModal({
 
           {/* Main Scrollable Grid OR Focused Lightbox */}
           {activeLightboxPhoto ? (
-            <div className="flex flex-1 flex-col items-center justify-between overflow-hidden px-4 py-6 sm:px-10 lg:px-14">
+            <div className="safe-bottom flex flex-1 flex-col items-center justify-between overflow-hidden px-4 py-6 sm:px-10 lg:px-14">
               <div className="relative flex min-h-0 w-full max-w-6xl flex-1 items-center justify-center">
                 <button
                   type="button"
@@ -241,7 +342,9 @@ export default function SampleGalleryModal({
                   <motion.img
                     key={activeLightboxPhoto.id}
                     src={activeLightboxPhoto.src}
-                    alt={activeLightboxPhoto.title}
+                    alt={`${activeLightboxPhoto.title}: ${activeLightboxPhoto.subtitle}`}
+                    width={activeLightboxPhoto.width}
+                    height={activeLightboxPhoto.height}
                     referrerPolicy="no-referrer"
                     initial={{ opacity: 0, scale: 0.985 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -284,7 +387,7 @@ export default function SampleGalleryModal({
               </div>
             </div>
           ) : (
-            <div className="flex-1 overflow-y-auto py-6 sm:py-8">
+            <div className="safe-bottom flex-1 overflow-y-auto overscroll-contain py-6 sm:py-8">
               <div className="wrap">
                 {/* Filter Controls */}
                 <div
@@ -298,6 +401,7 @@ export default function SampleGalleryModal({
                       <button
                         key={category}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => {
                           setSelectedCategory(category);
                           setLightboxIndex(null);
@@ -320,6 +424,7 @@ export default function SampleGalleryModal({
                     <button
                       key={`${selectedCategory}-${photo.id}`}
                       type="button"
+                      data-photo-index={index}
                       onClick={() => setLightboxIndex(index)}
                       className={`hover-lift group relative cursor-pointer overflow-hidden rounded-xl bg-[#141923] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                         photo.featured && selectedCategory === 'All'
@@ -330,7 +435,11 @@ export default function SampleGalleryModal({
                       {!failedImages[photo.id] ? (
                         <img
                           src={photo.src}
-                          alt={photo.title}
+                          alt=""
+                          width={photo.width}
+                          height={photo.height}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           onError={() =>
                             setFailedImages((prev) => ({
@@ -362,6 +471,11 @@ export default function SampleGalleryModal({
                     </button>
                   ))}
                 </div>
+                {filteredPhotos.length === 0 && (
+                  <p className="py-12 text-center text-sm text-slate-300">
+                    No photographs in this category yet.
+                  </p>
+                )}
               </div>
             </div>
           )}

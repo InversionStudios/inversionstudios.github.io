@@ -24,9 +24,9 @@ POST to FormSubmit.
    - `HeroTitleSlide`
    - `PhotoStorySlide` (the held `photo-chapters` moment)
    - `PerspectivesSlide`
+   - `StatementMoment`
    - `ColorGradingSlide`
-   - `AerialDroneSlide`
-   - `FpvFlythroughsSlide`
+   - `CreationsDroneSlide`
    - `MappingSlide`
    - `HowWeWorkSlide`
 3. `ClosingCallFooter`
@@ -54,8 +54,7 @@ Section ids are stable anchors:
 | --- | --- |
 | `perspectives` | `PerspectivesSlide` |
 | `color-grading` | `ColorGradingSlide` |
-| `our-creations` | `AerialDroneSlide` |
-| `fpv-flythroughs` | `FpvFlythroughsSlide` |
+| `our-creations` | `CreationsDroneSlide` |
 | `3d-mapping` | `MappingSlide` |
 | `how-we-work` | `HowWeWorkSlide` |
 | `orders` | `ClosingCallFooter` |
@@ -102,7 +101,7 @@ All state is client-side:
 - `App`: active nav section, gallery open, theme.
 - `Navbar`: mobile menu open.
 - `ColorGradingSlide`: split position and image error.
-- `CreationsDroneSlides`: video errors, active FPV clip and aerial pause state.
+- `CreationsDroneSlides`: video errors, active creation clip and pause state.
 - `PerspectivesSlide` and `MappingSlide`: image error fallbacks.
 - `OrdersSlides`: quote fields, selected services, validation, submit status
   and sent-order summary.

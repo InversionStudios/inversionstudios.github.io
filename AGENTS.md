@@ -19,10 +19,10 @@
 
 ## Structure that matters
 
-- `src/App.tsx` composes the page in order: Hero, Perspectives, Color grading, Aerial, FPV, 3D mapping, How we work, then `ClosingCallFooter`; the gallery modal is app-level.
+- `src/App.tsx` composes the page in order: Hero, photo story, Perspectives, StatementMoment, Color grading, Aerial and FPV showcase, 3D mapping, How we work, then `ClosingCallFooter`; the gallery modal is app-level.
 - Navigation is state-based (`PageId: home | creations | orders`) and scrolls to section ids. There is no router.
 - Every `main > section` and `footer.closing` must have exactly one in-flow `.wrap`. Background media is a direct child layer beside it; do not add a second wrapper or in-flow sibling.
-- Section ids are the anchors: `perspectives`, `color-grading`, `our-creations`, `fpv-flythroughs`, `3d-mapping`, `how-we-work`, `orders`.
+- Section ids are the anchors: `photo-story`, `perspectives`, `color-grading`, `our-creations`, `3d-mapping`, `how-we-work`, `orders`.
 - Theming lives in `src/index.css` (`:root` light, `.dark` dark); `localStorage.theme` is read by an inline script in `index.html` to avoid a flash.
 - Assets under `public/assets/` are copied as-is and referenced by absolute `/assets/...` URLs. `dist/` is generated; never edit or commit it.
 

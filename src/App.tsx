@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import ColorGradingSlide from './components/ColorGradingSlide';
-import {
-  AerialDroneSlide,
-  FpvFlythroughsSlide,
-} from './components/CreationsDroneSlides';
+import { CreationsDroneSlide } from './components/CreationsDroneSlides';
 import HeroTitleSlide from './components/HeroTitleSlide';
 import MappingSlide from './components/MappingSlide';
 import Navbar, { type PageId } from './components/Navbar';
 import { ClosingCallFooter, HowWeWorkSlide } from './components/OrdersSlides';
+import Footer from './components/Footer';
 import PerspectivesSlide from './components/PerspectivesSlide';
 import PhotoStorySlide from './components/PhotoStorySlide';
+import StatementMoment from './components/StatementMoment';
 import SampleGalleryModal from './components/SampleGalleryModal';
 
 type Theme = 'light' | 'dark';
@@ -22,16 +21,14 @@ function getInitialTheme(): Theme {
   return 'light';
 }
 
-function scrollToSection(sectionId: string) {
-  const el = document.getElementById(sectionId);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+function getInitialGalleryOpen(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).get('gallery') === '1';
 }
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<PageId>('home');
-  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+  const [isGalleryOpen, setIsGalleryOpen] = useState(getInitialGalleryOpen);
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {
@@ -41,8 +38,32 @@ export default function App() {
     root.style.colorScheme = isDark ? 'dark' : 'light';
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', isDark ? '#0B0E14' : '#2E3A67');
+      ?.setAttribute('content', isDark ? '#0C1118' : '#F8F4EC');
   }, [theme]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (isGalleryOpen) {
+      params.set('gallery', '1');
+    } else {
+      params.delete('gallery');
+      params.delete('category');
+      params.delete('photo');
+    }
+    const search = params.toString();
+    const nextUrl = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
+    window.history.replaceState(null, '', nextUrl);
+  }, [isGalleryOpen]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setIsGalleryOpen(
+        new URLSearchParams(window.location.search).get('gallery') === '1'
+      );
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => {
@@ -80,42 +101,29 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavigate = (page: PageId) => {
-    setActiveSection(page);
-    if (page === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const targetId = page === 'creations' ? 'our-creations' : 'orders';
-    scrollToSection(targetId);
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <Navbar
         currentPage={activeSection}
-        onNavigate={handleNavigate}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
 
       <main id="main">
-        <HeroTitleSlide
-          onExplore={() => scrollToSection('perspectives')}
-          onOpenGallery={() => setIsGalleryOpen(true)}
-        />
+        <HeroTitleSlide onOpenGallery={() => setIsGalleryOpen(true)} />
         <PhotoStorySlide />
         <PerspectivesSlide />
+        <StatementMoment />
         <ColorGradingSlide />
 
-        <AerialDroneSlide />
-        <FpvFlythroughsSlide />
+        <CreationsDroneSlide />
         <MappingSlide />
 
         <HowWeWorkSlide />
+        <ClosingCallFooter />
       </main>
 
-      <ClosingCallFooter onNavigate={handleNavigate} />
+      <Footer />
 
       <SampleGalleryModal
         isOpen={isGalleryOpen}

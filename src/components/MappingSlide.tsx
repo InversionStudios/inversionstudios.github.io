@@ -2,6 +2,12 @@ import { useState } from 'react';
 
 const DOLLHOUSE_SCAN_SRC = '/assets/photos/dollhouse-scan.webp';
 
+const MAPPING_NOTES = [
+  'Room-by-room capture',
+  'A model buyers can walk',
+  'A clearer view before a visit',
+];
+
 function SweepingWireframeBackdrop() {
   const cols = 24;
   const rows = 20;
@@ -86,29 +92,82 @@ export default function MappingSlide() {
     >
       <div className="wrap split-grid">
         <div className="split-left">
+          <p className="eyebrow mb-4">3D mapping</p>
           <h2 id="mapping-heading" className="section-heading text-ink">
-            3D scanning and mapping
+            3D Scanning and Mapping
           </h2>
-          <p className="mt-4 max-w-[32ch] text-base font-normal leading-[1.5] text-soft">
+          <p className="mt-4 max-w-[32ch] text-base font-normal leading-[1.6] text-soft">
             A new way for buyers to walk through a real estate property before
             they visit.
           </p>
+
+          <ul className="mt-6 flex flex-col gap-3 border-t border-line pt-5 text-sm leading-[1.45] text-soft">
+            {MAPPING_NOTES.map((item, index) => (
+              <li key={item} className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[10px] tracking-[0.14em] text-copper"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span aria-hidden="true" className="h-px w-4 bg-line-strong" />
+                {item}
+              </li>
+            ))}
+          </ul>
           <a
             href="#how-we-work"
-            className="mt-5 inline-flex min-h-[44px] items-center text-sm font-medium text-accent-ink underline decoration-current/30 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-base"
+            className="mt-6 inline-flex min-h-[48px] w-fit items-center rounded-full border border-line-strong px-5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             See how a scan fits the shoot
           </a>
         </div>
 
-        <div className="split-right relative flex h-[min(54svh,460px)] w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface md:h-full lg:min-h-[420px]">
-          <div className="mapping-wire pointer-events-none absolute inset-0 opacity-70">
+        <div className="split-right mapping-panel relative flex h-[min(54svh,460px)] w-full items-center justify-center overflow-hidden rounded-[1.75rem] border border-[#1c2b3f] bg-[radial-gradient(circle_at_50%_44%,rgba(59,118,168,0.4),transparent_64%),linear-gradient(180deg,#0b1626,#070f1b)] shadow-[0_28px_70px_rgba(14,22,36,0.28)] md:h-full lg:min-h-[420px]">
+          <div className="mapping-wire pointer-events-none absolute inset-0 opacity-45">
             <SweepingWireframeBackdrop />
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,transparent_0%,var(--surface)_78%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,transparent_0%,rgba(7,15,27,0.82)_78%)]"
           />
+
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-5 top-5 h-5 w-5 rounded-tl-md border-l border-t border-[#9cc4e8]/50"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-5 top-5 h-5 w-5 rounded-tr-md border-r border-t border-[#9cc4e8]/50"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-5 left-5 h-5 w-5 rounded-bl-md border-b border-l border-[#9cc4e8]/50"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-5 right-5 h-5 w-5 rounded-br-md border-b border-r border-[#9cc4e8]/50"
+          />
+
+          <div className="pointer-events-none absolute left-7 top-6 z-20 inline-flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#d6e4f2]/80 sm:left-8 sm:top-7">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[#8fc0ec]"
+            />
+            3D property scan
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-7 top-6 z-20 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#d6e4f2]/50 sm:right-8 sm:top-7"
+          >
+            01
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 bottom-12 z-0 h-24 rounded-[50%] bg-[#5aa0dd]/20 blur-2xl"
+          />
+
           {!scanError ? (
             <img
               src={DOLLHOUSE_SCAN_SRC}
@@ -116,14 +175,25 @@ export default function MappingSlide() {
               referrerPolicy="no-referrer"
               width={1000}
               height={1000}
+              loading="lazy"
+              decoding="async"
               onError={() => setScanError(true)}
-              className="relative z-10 h-auto max-h-[min(46svh,380px)] w-auto max-w-[86%] select-none object-contain drop-shadow-[0_26px_32px_rgba(15,23,42,0.22)]"
+              className="relative z-10 h-auto max-h-[min(40svh,330px)] w-auto max-w-[84%] select-none object-contain drop-shadow-[0_30px_45px_rgba(0,0,0,0.55)] md:max-h-[min(50svh,430px)]"
             />
           ) : (
-            <div className="relative z-10 flex h-64 w-72 items-center justify-center rounded-2xl bg-surface-2 text-sm text-muted">
-              3D Property Scan
+            <div className="relative z-10 flex h-64 w-72 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-sm text-white/70">
+              3D property scan
             </div>
           )}
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#d6e4f2]/45 sm:inline-flex"
+          >
+            <span className="h-px w-6 bg-[#d6e4f2]/30" />
+            Walkthrough model
+            <span className="h-px w-6 bg-[#d6e4f2]/30" />
+          </div>
         </div>
       </div>
     </section>

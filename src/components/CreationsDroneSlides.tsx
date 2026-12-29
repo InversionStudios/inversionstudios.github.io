@@ -1,8 +1,49 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 
-const AERIAL_VIDEO_SRC = '/assets/video/night-street-aerial.mp4';
-const AERIAL_POSTER_SRC = '/assets/video/night-street-aerial-poster.jpg';
+interface CreationClip {
+  id: string;
+  kind: 'Aerial' | 'FPV';
+  title: string;
+  label: string;
+  src: string;
+  posterSrc: string;
+  posterWidth: number;
+  posterHeight: number;
+}
+
+const CREATION_CLIPS: CreationClip[] = [
+  {
+    id: 'aerial-approach',
+    kind: 'Aerial',
+    title: 'The Approach',
+    label: 'Aerial view of a night street from above',
+    src: '/assets/video/night-street-aerial.mp4',
+    posterSrc: '/assets/video/night-street-aerial-poster.jpg',
+    posterWidth: 1440,
+    posterHeight: 900,
+  },
+  {
+    id: 'night-avenue',
+    kind: 'FPV',
+    title: 'Night Avenue',
+    label: 'FPV flight down a city avenue at night',
+    src: '/assets/video/night-avenue-clip.mp4',
+    posterSrc: '/assets/video/night-avenue-poster.jpg',
+    posterWidth: 960,
+    posterHeight: 540,
+  },
+  {
+    id: 'city-ascent',
+    kind: 'FPV',
+    title: 'City Ascent',
+    label: 'FPV ascent toward the city lights',
+    src: '/assets/video/city-ascent-clip.mp4',
+    posterSrc: '/assets/video/city-ascent-poster.jpg',
+    posterWidth: 960,
+    posterHeight: 540,
+  },
+];
 
 function usePrefersReducedMotion() {
   const [prefers, setPrefers] = useState(
@@ -21,138 +62,10 @@ function usePrefersReducedMotion() {
   return prefers;
 }
 
-export function AerialDroneSlide() {
-  const [videoError, setVideoError] = useState(false);
-  const [videoPaused, setVideoPaused] = useState(false);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const video = videoRef.current;
-    if (!video) return;
-
-    const attemptPlay = () => {
-      video.muted = true;
-      video.defaultMuted = true;
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Playback may wait for a user gesture.
-        });
-      }
-    };
-
-    attemptPlay();
-  }, [prefersReducedMotion]);
-
-  return (
-    <section
-      id="our-creations"
-      aria-labelledby="aerial-heading"
-      className="screen-section section-flush seam border-t border-white/10 bg-[#0B0E14] text-white"
-    >
-      {!videoError && !prefersReducedMotion ? (
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          poster={AERIAL_POSTER_SRC}
-          aria-hidden="true"
-          tabIndex={-1}
-          onError={() => setVideoError(true)}
-          className="layer aerial-layer absolute inset-0 z-0 h-full w-full object-cover object-[52%_22%] brightness-125 contrast-105"
-        >
-          <source src={AERIAL_VIDEO_SRC} type="video/mp4" />
-        </video>
-      ) : (
-        <img
-          src={AERIAL_POSTER_SRC}
-          alt=""
-          aria-hidden="true"
-          referrerPolicy="no-referrer"
-          className="layer aerial-layer absolute inset-0 z-0 h-full w-full object-cover object-[52%_22%] brightness-125 contrast-105"
-        />
-      )}
-
-      <div className="wrap relative z-10">
-        <div className="flex items-start justify-between gap-4">
-          <div className="max-w-2xl">
-            <h2 id="aerial-heading" className="section-heading text-white">
-              Aerial photography, when you need it
-            </h2>
-            <p className="mt-3 max-w-[42ch] text-base font-normal leading-[1.5] tracking-[0.005em] text-slate-200">
-              Overhead shot of the property, the lot and the surrounding
-              neighborhood.
-            </p>
-          </div>
-          {!videoError && !prefersReducedMotion && (
-            <button
-              type="button"
-              onClick={() => {
-                const video = videoRef.current;
-                if (!video) return;
-                if (video.paused) {
-                  video.play().then(() => setVideoPaused(false)).catch(() => {});
-                } else {
-                  video.pause();
-                  setVideoPaused(true);
-                }
-              }}
-              aria-label={videoPaused ? 'Play aerial video' : 'Pause aerial video'}
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/30 bg-black/35 text-white backdrop-blur-sm hover:bg-black/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {videoPaused ? (
-                <Play className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Pause className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          )}
-        </div>
-
-        <div>
-          <a
-            href="#fpv-flythroughs"
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-white/50 bg-[#0B0E14]/85 px-5 text-sm font-medium text-white underline decoration-white/45 underline-offset-4 transition-colors hover:bg-[#0B0E14] hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-fit sm:justify-start"
-          >
-            See the FPV flythroughs
-            <ArrowRight className="h-4 w-4" />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-interface FpvClip {
-  id: string;
-  src: string;
-  posterSrc: string;
-  label: string;
-}
-
-const FPV_CLIPS: FpvClip[] = [
-  {
-    id: 'night-avenue',
-    src: '/assets/video/night-avenue-clip.mp4',
-    posterSrc: '/assets/video/night-avenue-poster.jpg',
-    label: 'Night aerial flight down a city avenue',
-  },
-  {
-    id: 'city-ascent',
-    src: '/assets/video/city-ascent-clip.mp4',
-    posterSrc: '/assets/video/city-ascent-poster.jpg',
-    label: 'Night aerial ascent toward the city lights',
-  },
-];
-
-export function FpvFlythroughsSlide() {
+export function CreationsDroneSlide() {
   const [failedVideos, setFailedVideos] = useState<Record<number, boolean>>({});
   const [activeClipIndex, setActiveClipIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
@@ -173,11 +86,16 @@ export function FpvFlythroughsSlide() {
   };
 
   useEffect(() => {
+    videoRefs.current.forEach((video, index) => {
+      if (video && index !== activeClipIndex) video.pause();
+    });
     if (prefersReducedMotion) return;
     playClip(activeClipIndex);
+    setPaused(false);
   }, [activeClipIndex, prefersReducedMotion]);
 
   const switchToClip = (nextIndex: number) => {
+    videoRefs.current[activeClipIndex]?.pause();
     setActiveClipIndex(nextIndex);
     window.requestAnimationFrame(() => {
       playClip(nextIndex, true);
@@ -186,35 +104,48 @@ export function FpvFlythroughsSlide() {
 
   const handleVideoEnded = (endedIndex: number) => {
     if (endedIndex !== activeClipIndex) return;
-    const nextIndex = (endedIndex + 1) % FPV_CLIPS.length;
-    switchToClip(nextIndex);
+    switchToClip((endedIndex + 1) % CREATION_CLIPS.length);
   };
 
+  const togglePlayback = () => {
+    const video = videoRefs.current[activeClipIndex];
+    if (!video) return;
+    if (video.paused) {
+      playClip(activeClipIndex);
+      setPaused(false);
+    } else {
+      video.pause();
+      setPaused(true);
+    }
+  };
+
+  const activeClip = CREATION_CLIPS[activeClipIndex];
   const renderedIndices = prefersReducedMotion
     ? [activeClipIndex]
-    : FPV_CLIPS.map((_, index) => index);
+    : CREATION_CLIPS.map((_, index) => index);
 
   return (
     <section
-      id="fpv-flythroughs"
-      aria-labelledby="fpv-heading"
-      className="screen-section section-flush seam bg-page text-ink"
+      id="our-creations"
+      aria-labelledby="creations-heading"
+      className="creations-screen screen-section section-flush seam text-white"
     >
       <div className="wrap">
-        <div className="max-w-xl">
-          <h2 id="fpv-heading" className="section-heading text-ink">
-            FPV drone flythroughs
+        <div className="max-w-2xl">
+          <p className="eyebrow mb-4 text-[#e0a783]">Aerial &amp; FPV</p>
+          <h2 id="creations-heading" className="section-heading text-white">
+            Aerial and FPV Footage
           </h2>
-          <p className="mt-3 max-w-[44ch] text-base font-normal leading-[1.5] text-soft">
-            Cinematic flythroughs and high-speed runs through tight gaps for an
-            immersive shot.
+          <p className="mt-3 max-w-[46ch] text-base font-normal leading-[1.55] text-white/70">
+            1 flight, 3 views: the approach from above, the avenue at speed and
+            the climb toward the skyline.
           </p>
         </div>
 
-        <div className="flex w-full">
-          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_20px_48px_rgba(15,23,42,0.14)] sm:aspect-[4/3] lg:aspect-[2/1]">
+        <div className="creations-frame flex w-full">
+          <div className="creations-viewport relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] border border-white/12 bg-[#111827] shadow-[0_28px_70px_rgba(0,0,0,0.4)] sm:aspect-[16/10] lg:aspect-auto lg:h-full">
             {renderedIndices.map((index) => {
-              const clip = FPV_CLIPS[index];
+              const clip = CREATION_CLIPS[index];
               const isActive = index === activeClipIndex;
               return (
                 <div
@@ -230,6 +161,10 @@ export function FpvFlythroughsSlide() {
                     <img
                       src={clip.posterSrc}
                       alt={clip.label}
+                      width={clip.posterWidth}
+                      height={clip.posterHeight}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-center"
                     />
@@ -259,6 +194,10 @@ export function FpvFlythroughsSlide() {
                     <img
                       src={clip.posterSrc}
                       alt={clip.label}
+                      width={clip.posterWidth}
+                      height={clip.posterHeight}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-center"
                     />
@@ -269,14 +208,27 @@ export function FpvFlythroughsSlide() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-t from-black/45 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-28 bg-gradient-to-b from-black/55 via-black/15 to-transparent"
             />
             <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-52 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+            />
+
+            <div className="pointer-events-none absolute left-5 top-5 z-30 hidden items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white/85 backdrop-blur-md sm:inline-flex">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#e0a783]"
+              />
+              Aerial &amp; FPV
+            </div>
+
+            <div
               role="group"
-              aria-label="FPV video clip selector"
-              className="absolute bottom-2 right-3 z-30 flex items-center gap-1"
+              aria-label="Aerial and FPV clip selector"
+              className="absolute right-3 top-3 z-30 flex items-center gap-0.5 rounded-full border border-white/15 bg-black/40 p-1 backdrop-blur-md sm:right-5 sm:top-5"
             >
-              {FPV_CLIPS.map((clip, index) => {
+              {CREATION_CLIPS.map((clip, index) => {
                 const isActive = index === activeClipIndex;
                 return (
                   <button
@@ -285,18 +237,45 @@ export function FpvFlythroughsSlide() {
                     onClick={() => switchToClip(index)}
                     aria-label={`Play ${clip.label}`}
                     aria-pressed={isActive}
-                    className="flex h-11 cursor-pointer items-center rounded-lg px-2 focus-visible:outline-2 focus-visible:outline-white"
+                    className="flex h-11 cursor-pointer items-center rounded-full px-2.5 focus-visible:outline-2 focus-visible:outline-white"
                   >
                     <span
                       className={`block h-[3px] rounded-full transition-colors duration-200 ${
                         isActive
-                          ? 'w-8 bg-white'
-                          : 'w-4 bg-white/55 hover:bg-white/85'
+                          ? 'w-7 bg-white'
+                          : 'w-3 bg-white/50 hover:bg-white/85'
                       }`}
                     />
                   </button>
                 );
               })}
+              {!prefersReducedMotion && (
+                <button
+                  type="button"
+                  onClick={togglePlayback}
+                  aria-label={paused ? 'Play clip' : 'Pause clip'}
+                  className="ml-0.5 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-[#0b1017] transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {paused ? (
+                    <Play className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Pause className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              )}
+            </div>
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 p-5 sm:p-8">
+              <div key={activeClip.id} className="clip-title">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-white/75">
+                  {String(activeClipIndex + 1).padStart(2, '0')} /{' '}
+                  {String(CREATION_CLIPS.length).padStart(2, '0')} ·{' '}
+                  {activeClip.kind}
+                </p>
+                <h3 className="mt-2 font-display text-[clamp(2.4rem,5vw,4.75rem)] font-normal leading-[0.92] tracking-[-0.015em] text-white">
+                  {activeClip.title}
+                </h3>
+              </div>
             </div>
           </div>
         </div>

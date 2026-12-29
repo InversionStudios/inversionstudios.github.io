@@ -26,6 +26,7 @@ Tailwind maps them to utilities:
 | `ink`, `soft`, `muted` | `--ink`, `--soft`, `--muted` |
 | `line`, `line-strong` | `--line`, `--line-strong` |
 | `accent`, `accent-hover`, `accent-ink`, `accent-tint` | `--accent*` |
+| `copper`, `copper-soft`, `sand` | `--copper*`, `--copper-soft`, `--sand` |
 
 Use these tokens instead of raw colors for page UI. Media overlays and
 intentionally photographic grounds may still use white/black opacity classes.
@@ -34,11 +35,13 @@ The theme is toggled by adding `.dark` to `<html>`.
 ## Typography
 
 - Sans: Plus Jakarta Sans
+- Serif: Instrument Serif (display headings and the hero wordmark)
 - Mono: JetBrains Mono
 - Fonts are loaded from Google Fonts in `index.html`.
-- Section headings use `.section-heading`: fluid `clamp(1.75rem, 2.8vw,
-  2.5rem)`, medium weight, tight tracking and balanced wrapping.
-- Body copy is generally 16px with 1.5 line height.
+- Section headings use `.section-heading`: fluid serif `clamp(2.35rem,
+  4.2vw, 3.75rem)`, weight 400, tight tracking and balanced wrapping.
+- Base headings inherit the display stack; body copy is generally 16px with
+  1.5 line height.
 
 ## Layout primitives
 
@@ -86,7 +89,7 @@ screens tall while live, with a sticky one-screen stage; the loader in
 the chapters standing side by side. Do not rename its `mo-ph__*` classes or
 `data-moment` attributes.
 
-### `.hero-photo`, `.aerial-layer`, `.mapping-wire`
+### `.hero-photo`, `.mapping-wire`
 
 These are masked media treatments. The masks differ on phone and desktop. Keep
 the media underneath them full-bleed where the layer contract requires it.
@@ -96,7 +99,7 @@ the media underneath them full-bleed where the layer contract requires it.
 - `.hover-lift`: small lift on devices with a real pointer.
 - `.media-zoom`: slow image scale on group hover.
 - `.menu-drop`: mobile menu entrance.
-- `.fpv-clip`: FPV crossfade.
+- `.fpv-clip`: crossfade between the aerial and FPV clips.
 - Hero entrance uses `heroLineRise`, `heroFadeUp` and `heroSettle`.
 - `prefers-reduced-motion` disables or reduces all of the above.
 
@@ -119,7 +122,9 @@ The quote form uses the same tokens as the rest of the page:
 
 - Inputs: `bg-field`, `border-line-strong`, focus `border-accent`.
 - Errors: red-700 in light mode, red-400 in dark mode.
-- Service choices: native checkboxes inside bordered chip labels.
+- Service choices: a native checkbox input is visually hidden; the label
+  renders a custom check mark and the selection state is exposed by the
+  checkbox and the label's focus ring.
 - The submit button is the primary filled style.
 - The status line is `role="status"` and the error box is `role="alert"`.
 

@@ -38,7 +38,7 @@ export default function Navbar({
           href="#main"
           translate="no"
           onClick={() => setMobileMenuOpen(false)}
-          className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2.5 text-left text-ink transition-colors hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2.5 text-left text-ink transition-colors hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent nav-logo-link"
         >
           <img
             src="/assets/brand/aperture.png"

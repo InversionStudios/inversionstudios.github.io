@@ -6,7 +6,6 @@ import HeroTitleSlide from './components/HeroTitleSlide';
 import MappingSlide from './components/MappingSlide';
 import Navbar, { type PageId } from './components/Navbar';
 import { ClosingCallFooter, HowWeWorkSlide } from './components/OrdersSlides';
-import Footer from './components/Footer';
 import PerspectivesSlide from './components/PerspectivesSlide';
 import PhotoStorySlide from './components/PhotoStorySlide';
 import StatementMoment from './components/StatementMoment';
@@ -123,7 +122,6 @@ export default function App() {
         <ClosingCallFooter />
       </main>
 
-      <Footer />
 
       <SampleGalleryModal
         isOpen={isGalleryOpen}

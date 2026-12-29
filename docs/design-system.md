@@ -99,7 +99,6 @@ the media underneath them full-bleed where the layer contract requires it.
 - `.hover-lift`: small lift on devices with a real pointer.
 - `.media-zoom`: slow image scale on group hover.
 - `.menu-drop`: mobile menu entrance.
-- `.fpv-clip`: crossfade between the aerial and FPV clips.
 - Hero entrance uses `heroLineRise`, `heroFadeUp` and `heroSettle`.
 - `prefers-reduced-motion` disables or reduces all of the above.
 

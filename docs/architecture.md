@@ -101,7 +101,7 @@ All state is client-side:
 - `App`: active nav section, gallery open, theme.
 - `Navbar`: mobile menu open.
 - `ColorGradingSlide`: split position and image error.
-- `CreationsDroneSlides`: video errors, active creation clip and pause state.
+- `CreationsDroneSlides`: video error and pause state.
 - `PerspectivesSlide` and `MappingSlide`: image error fallbacks.
 - `OrdersSlides`: quote fields, selected services, validation, submit status
   and sent-order summary.

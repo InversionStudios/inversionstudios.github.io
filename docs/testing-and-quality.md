@@ -89,8 +89,8 @@ See [forms.md](forms.md#testing-the-form) for the full list. The short version:
   entrance animations should be suppressed.
 - Pause the aerial video and confirm the icon/label changes.
 - Throttle the network and confirm the hero frame is not left empty.
-- Check that videos are not visibly upscaled beyond their source width. The
-  FPV clips are 960px, so they are already near the limit at desktop.
+- Check that the video is not visibly upscaled beyond its source width. The
+  aerial clip is 1440px and matches its desktop frame.
 
 ## Design checker artifacts
 

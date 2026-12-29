@@ -47,20 +47,18 @@ vertical, the desktop mask fades the photo in from the left.
 
 | File | Size | Use |
 | --- | --- | --- |
-| `night-street-aerial.mp4` | 1440x900, 32.6s | Aerial clip in the combined showcase |
+| `night-street-aerial.mp4` | 1440x900, 32.6s | Aerial showcase clip |
 | `night-street-aerial-poster.jpg` | 1440x900 | Reduced-motion/error fallback |
-| `night-avenue-clip.mp4` | 960x540, 14s | FPV clip |
-| `city-ascent-clip.mp4` | 960x540, 14s | FPV clip |
+| `night-avenue-clip.mp4` | 960x540, 14s | Unused FPV clip |
+| `city-ascent-clip.mp4` | 960x540, 14s | Unused FPV clip |
 
 The aerial video was cropped from a portrait source to the 1440x900 frame that
 the page displays. Do not replace it with a source narrower than its rendered
-frame. The FPV card spans the container at desktop; its 960px clips are already
-near the useful limit there, so do not enlarge that frame without higher-
-resolution sources.
+frame. The two FPV clips remain in `public/assets/video` but are not referenced
+by the single-video showcase.
 
-Videos are muted and inline. The combined showcase has one active clip at a
-time, clip indicators and an explicit pause/play control. Reduced-motion users
-get posters instead.
+Videos are muted and inline. The showcase loops one aerial clip with an explicit
+pause/play control. Reduced-motion users get the poster instead.
 
 ## Optimizing a raster image
 

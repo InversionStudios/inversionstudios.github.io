@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import ColorGradingSlide from './components/ColorGradingSlide';
 import { CreationsDroneSlide } from './components/CreationsDroneSlides';
 import HeroTitleSlide from './components/HeroTitleSlide';
@@ -9,7 +8,9 @@ import { ClosingCallFooter, HowWeWorkSlide } from './components/OrdersSlides';
 import PerspectivesSlide from './components/PerspectivesSlide';
 import PhotoStorySlide from './components/PhotoStorySlide';
 import StatementMoment from './components/StatementMoment';
-import SampleGalleryModal from './components/SampleGalleryModal';
+
+const loadGalleryModal = () => import('./components/SampleGalleryModal');
+const SampleGalleryModal = lazy(loadGalleryModal);
 
 type Theme = 'light' | 'dark';
 
@@ -28,7 +29,9 @@ function getInitialGalleryOpen(): boolean {
 export default function App() {
   const [activeSection, setActiveSection] = useState<PageId>('home');
   const [isGalleryOpen, setIsGalleryOpen] = useState(getInitialGalleryOpen);
+  const [galleryMounted, setGalleryMounted] = useState(isGalleryOpen);
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const activeSectionRef = useRef<PageId>('home');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -64,7 +67,22 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const toggleTheme = () => {
+  const openGallery = useCallback(() => {
+    setGalleryMounted(true);
+    setIsGalleryOpen(true);
+  }, []);
+
+  const closeGallery = useCallback(() => setIsGalleryOpen(false), []);
+
+  const preloadGallery = useCallback(() => {
+    void loadGalleryModal();
+  }, []);
+
+  useEffect(() => {
+    if (isGalleryOpen) setGalleryMounted(true);
+  }, [isGalleryOpen]);
+
+  const toggleTheme = useCallback(() => {
     setTheme((prev) => {
       const next: Theme = prev === 'dark' ? 'light' : 'dark';
       try {
@@ -74,34 +92,49 @@ export default function App() {
       }
       return next;
     });
-  };
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+
+    const updateActiveSection = () => {
+      frame = 0;
       const howWeWorkEl = document.getElementById('how-we-work');
       const ordersEl = document.getElementById('orders');
       const creationsEl = document.getElementById('our-creations');
       const scrollMarker = window.scrollY + 180;
 
+      let next: PageId = 'home';
       if (
         (howWeWorkEl && scrollMarker >= howWeWorkEl.offsetTop) ||
         (ordersEl && scrollMarker >= ordersEl.offsetTop)
       ) {
-        setActiveSection('orders');
+        next = 'orders';
       } else if (creationsEl && scrollMarker >= creationsEl.offsetTop) {
-        setActiveSection('creations');
-      } else {
-        setActiveSection('home');
+        next = 'creations';
+      }
+
+      if (activeSectionRef.current !== next) {
+        activeSectionRef.current = next;
+        setActiveSection(next);
       }
     };
 
+    const handleScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateActiveSection);
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateActiveSection();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <Navbar
         currentPage={activeSection}
         theme={theme}
@@ -109,7 +142,10 @@ export default function App() {
       />
 
       <main id="main">
-        <HeroTitleSlide onOpenGallery={() => setIsGalleryOpen(true)} />
+        <HeroTitleSlide
+          onOpenGallery={openGallery}
+          onPrefetchGallery={preloadGallery}
+        />
         <PhotoStorySlide />
         <PerspectivesSlide />
         <StatementMoment />
@@ -122,11 +158,14 @@ export default function App() {
         <ClosingCallFooter />
       </main>
 
-
-      <SampleGalleryModal
-        isOpen={isGalleryOpen}
-        onClose={() => setIsGalleryOpen(false)}
-      />
-    </MotionConfig>
+      {galleryMounted ? (
+        <Suspense fallback={null}>
+          <SampleGalleryModal
+            isOpen={isGalleryOpen}
+            onClose={closeGallery}
+          />
+        </Suspense>
+      ) : null}
+    </>
   );
 }

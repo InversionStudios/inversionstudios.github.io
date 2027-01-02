@@ -22,7 +22,7 @@ public/assets/
   gear/    camera and drone cut-outs
   images/  how-we-work step photos
   moments/ the photo-chapters moment loader, library and styles
-  photos/  hero, harbor, coastal and city aerial photos, portrait crops and the 3D scan
+  photos/  hero, harbor, canal, lake, heritage, coastal and city aerial photos, portrait crops and the 3D scan
   video/   aerial footage, FPV clips and posters
 ```
 

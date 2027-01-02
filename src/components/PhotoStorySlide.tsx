@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 
 interface StoryChapter {
   title: string;
@@ -38,7 +38,7 @@ const CHAPTERS: StoryChapter[] = [
   },
 ];
 
-export default function PhotoStorySlide() {
+function PhotoStorySlide() {
   useEffect(() => {
     if (document.querySelector('script[data-moments-loader]')) return;
     const script = document.createElement('script');
@@ -97,3 +97,5 @@ export default function PhotoStorySlide() {
     </section>
   );
 }
+
+export default memo(PhotoStorySlide);

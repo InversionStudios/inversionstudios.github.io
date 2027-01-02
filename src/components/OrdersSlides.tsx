@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { memo, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Loader2, Mail } from 'lucide-react';
 
 const FORM_ENDPOINT =
@@ -87,7 +87,23 @@ type SubmitStatus = 'idle' | 'sending' | 'sent';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function HowWeWorkSlide() {
+const buildMailtoHref = (order: SubmittedOrder) => {
+  const subject = encodeURIComponent(
+    `Quote request: ${order.services.join(', ') || 'Real estate photography'}`
+  );
+  const body = encodeURIComponent(
+    [
+      `Reply email: ${order.email}`,
+      `Services: ${order.services.join(', ') || 'Not chosen yet'}`,
+      `Quantity / scope: ${order.quantity}`,
+      'Property address and details:',
+      order.details,
+    ].join('\n\n')
+  );
+  return `mailto:inversionstudios75@gmail.com?subject=${subject}&body=${body}`;
+};
+
+export const HowWeWorkSlide = memo(function HowWeWorkSlide() {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
@@ -169,9 +185,9 @@ export function HowWeWorkSlide() {
       </div>
     </section>
   );
-}
+});
 
-export function ClosingCallFooter() {
+export const ClosingCallFooter = memo(function ClosingCallFooter() {
   const [email, setEmail] = useState('');
   const [selectedServices, setSelectedServices] = useState<OrderService[]>([]);
   const [quantity, setQuantity] = useState('');
@@ -212,28 +228,13 @@ export function ClosingCallFooter() {
     );
   };
 
-  const buildMailtoHref = (order: SubmittedOrder) => {
-    const subject = encodeURIComponent(
-      `Quote request: ${order.services.join(', ') || 'Real estate photography'}`
-    );
-    const body = encodeURIComponent(
-      [
-        `Reply email: ${order.email}`,
-        `Services: ${order.services.join(', ') || 'Not chosen yet'}`,
-        `Quantity / scope: ${order.quantity}`,
-        'Property address and details:',
-        order.details,
-      ].join('\n\n')
-    );
-    return `mailto:inversionstudios75@gmail.com?subject=${subject}&body=${body}`;
-  };
-
   const draftOrder: SubmittedOrder = {
     email: email.trim(),
     services: selectedServices,
     quantity: quantity.trim() || 'Not specified',
     details: details.trim() || 'None provided',
   };
+  const mailtoHref = buildMailtoHref(draftOrder);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -632,7 +633,7 @@ export function ClosingCallFooter() {
                   >
                     <p>{errors.form}</p>
                     <a
-                      href={buildMailtoHref(draftOrder)}
+                      href={mailtoHref}
                       className="mt-1 inline-block underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       Send it from your email app
@@ -663,7 +664,7 @@ export function ClosingCallFooter() {
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <p className="text-sm text-muted">Prefer your own inbox?</p>
                   <a
-                    href={buildMailtoHref(draftOrder)}
+                    href={mailtoHref}
                     className="inline-flex min-h-[44px] items-center gap-1.5 self-start text-sm font-semibold text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:self-auto"
                   >
                     <Mail className="h-3.5 w-3.5" />
@@ -677,4 +678,4 @@ export function ClosingCallFooter() {
       </div>
     </section>
   );
-}
+});

@@ -1,4 +1,6 @@
-export default function StatementMoment() {
+import { memo } from 'react';
+
+function StatementMoment() {
   return (
     <section
       data-moment="word-highlight"
@@ -21,3 +23,5 @@ export default function StatementMoment() {
     </section>
   );
 }
+
+export default memo(StatementMoment);

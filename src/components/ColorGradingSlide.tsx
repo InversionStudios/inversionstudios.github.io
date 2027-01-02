@@ -1,4 +1,5 @@
 import {
+  memo,
   useCallback,
   useEffect,
   useRef,
@@ -17,26 +18,43 @@ const GRADING_NOTES = [
   'One look across the set',
 ];
 
-export default function ColorGradingSlide() {
+function ColorGradingSlide() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isDraggingRef = useRef(false);
+  const splitRef = useRef(INITIAL_SPLIT);
   const [split, setSplit] = useState(INITIAL_SPLIT);
   const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
-    containerRef.current?.style.setProperty('--split', `${split}%`);
-  }, [split]);
-
-  const updateSplitFromClientX = useCallback((clientX: number) => {
-    const el = containerRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const rawPercent = ((clientX - rect.left) / rect.width) * 100;
-    const clamped = Math.min(95, Math.max(5, rawPercent));
-    el.style.setProperty('--split', `${clamped}%`);
-    setSplit(clamped);
+    containerRef.current?.style.setProperty('--split', `${INITIAL_SPLIT}%`);
   }, []);
+
+  const applySplitToDom = useCallback((value: number) => {
+    splitRef.current = value;
+    containerRef.current?.style.setProperty('--split', `${value}%`);
+  }, []);
+
+  const commitSplit = useCallback(
+    (next: number) => {
+      const clamped = Math.min(95, Math.max(5, next));
+      applySplitToDom(clamped);
+      setSplit(clamped);
+    },
+    [applySplitToDom]
+  );
+
+  const updateSplitFromClientX = useCallback(
+    (clientX: number) => {
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const rawPercent = ((clientX - rect.left) / rect.width) * 100;
+      const clamped = Math.min(95, Math.max(5, rawPercent));
+      applySplitToDom(clamped);
+    },
+    [applySplitToDom]
+  );
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     isDraggingRef.current = true;
@@ -55,21 +73,22 @@ export default function ColorGradingSlide() {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
+    setSplit(splitRef.current);
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      setSplit((prev) => Math.max(5, prev - 3));
+      commitSplit(splitRef.current - 3);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      setSplit((prev) => Math.min(95, prev + 3));
+      commitSplit(splitRef.current + 3);
     } else if (e.key === 'Home') {
       e.preventDefault();
-      setSplit(5);
+      commitSplit(5);
     } else if (e.key === 'End') {
       e.preventDefault();
-      setSplit(95);
+      commitSplit(95);
     }
   };
 
@@ -205,3 +224,5 @@ export default function ColorGradingSlide() {
     </section>
   );
 }
+
+export default memo(ColorGradingSlide);

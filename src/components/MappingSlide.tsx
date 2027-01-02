@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 
 const DOLLHOUSE_SCAN_SRC = '/assets/photos/dollhouse-scan.webp';
 
@@ -8,54 +8,54 @@ const MAPPING_NOTES = [
   'A clearer view before a visit',
 ];
 
-function SweepingWireframeBackdrop() {
-  const cols = 24;
-  const rows = 20;
+const SWEEP_COLS = 24;
+const SWEEP_ROWS = 20;
 
-  const projectPoint = (u: number, v: number): [number, number] => {
-    const leftEdge =
-      230 +
-      Math.sin(v * Math.PI * 2.1 - 0.35) * 145 +
-      Math.cos(v * Math.PI * 1.1) * 35;
-    const rightEdge = 1140 + Math.sin(v * Math.PI * 1.6) * 35;
-    const baseX = leftEdge + u * (rightEdge - leftEdge);
+function sweepProjectPoint(u: number, v: number): [number, number] {
+  const leftEdge =
+    230 +
+    Math.sin(v * Math.PI * 2.1 - 0.35) * 145 +
+    Math.cos(v * Math.PI * 1.1) * 35;
+  const rightEdge = 1140 + Math.sin(v * Math.PI * 1.6) * 35;
+  const baseX = leftEdge + u * (rightEdge - leftEdge);
 
-    const waveX =
-      Math.sin(u * Math.PI * 2.2 + v * 2.5) * 16 +
-      Math.cos(v * Math.PI * 3.1) * 10;
-    const waveY =
-      Math.sin(u * Math.PI * 2.6 + v * 1.8) * 26 +
-      Math.cos(u * Math.PI * 1.4 - v * 2.1) * 18;
+  const waveX =
+    Math.sin(u * Math.PI * 2.2 + v * 2.5) * 16 +
+    Math.cos(v * Math.PI * 3.1) * 10;
+  const waveY =
+    Math.sin(u * Math.PI * 2.6 + v * 1.8) * 26 +
+    Math.cos(u * Math.PI * 1.4 - v * 2.1) * 18;
 
-    const x = baseX + waveX;
-    const y = -20 + v * 800 + (1 - u) * 14 + waveY;
-    return [Number(x.toFixed(1)), Number(y.toFixed(1))];
-  };
+  const x = baseX + waveX;
+  const y = -20 + v * 800 + (1 - u) * 14 + waveY;
+  return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+}
 
-  const horizontalPaths: string[] = [];
-  for (let r = 0; r <= rows; r++) {
-    const v = r / rows;
-    const pts: string[] = [];
-    for (let c = 0; c <= cols * 2; c++) {
-      const u = c / (cols * 2);
-      const [x, y] = projectPoint(u, v);
-      pts.push(`${c === 0 ? 'M' : 'L'}${x} ${y}`);
-    }
-    horizontalPaths.push(pts.join(' '));
+const SWEEP_HORIZONTAL_PATHS: string[] = [];
+for (let r = 0; r <= SWEEP_ROWS; r++) {
+  const v = r / SWEEP_ROWS;
+  const pts: string[] = [];
+  for (let c = 0; c <= SWEEP_COLS * 2; c++) {
+    const u = c / (SWEEP_COLS * 2);
+    const [x, y] = sweepProjectPoint(u, v);
+    pts.push(`${c === 0 ? 'M' : 'L'}${x} ${y}`);
   }
+  SWEEP_HORIZONTAL_PATHS.push(pts.join(' '));
+}
 
-  const verticalPaths: string[] = [];
-  for (let c = 0; c <= cols; c++) {
-    const u = c / cols;
-    const pts: string[] = [];
-    for (let r = 0; r <= rows * 2; r++) {
-      const v = r / (rows * 2);
-      const [x, y] = projectPoint(u, v);
-      pts.push(`${r === 0 ? 'M' : 'L'}${x} ${y}`);
-    }
-    verticalPaths.push(pts.join(' '));
+const SWEEP_VERTICAL_PATHS: string[] = [];
+for (let c = 0; c <= SWEEP_COLS; c++) {
+  const u = c / SWEEP_COLS;
+  const pts: string[] = [];
+  for (let r = 0; r <= SWEEP_ROWS * 2; r++) {
+    const v = r / (SWEEP_ROWS * 2);
+    const [x, y] = sweepProjectPoint(u, v);
+    pts.push(`${r === 0 ? 'M' : 'L'}${x} ${y}`);
   }
+  SWEEP_VERTICAL_PATHS.push(pts.join(' '));
+}
 
+const SweepingWireframeBackdrop = memo(function SweepingWireframeBackdrop() {
   return (
     <svg
       viewBox="0 0 1120 760"
@@ -70,18 +70,18 @@ function SweepingWireframeBackdrop() {
         strokeLinecap="round"
         opacity="0.82"
       >
-        {horizontalPaths.map((d, i) => (
+        {SWEEP_HORIZONTAL_PATHS.map((d, i) => (
           <path key={`h-${i}`} d={d} />
         ))}
-        {verticalPaths.map((d, i) => (
+        {SWEEP_VERTICAL_PATHS.map((d, i) => (
           <path key={`v-${i}`} d={d} />
         ))}
       </g>
     </svg>
   );
-}
+});
 
-export default function MappingSlide() {
+function MappingSlide() {
   const [scanError, setScanError] = useState(false);
 
   return (
@@ -199,3 +199,5 @@ export default function MappingSlide() {
     </section>
   );
 }
+
+export default memo(MappingSlide);

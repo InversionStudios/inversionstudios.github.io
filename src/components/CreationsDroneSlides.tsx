@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 
 const CLIP = {
@@ -29,7 +29,7 @@ function usePrefersReducedMotion() {
   return prefers;
 }
 
-export function CreationsDroneSlide() {
+function CreationsDroneSlideComponent() {
   const [failed, setFailed] = useState(false);
   const [paused, setPaused] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -168,3 +168,5 @@ export function CreationsDroneSlide() {
     </section>
   );
 }
+
+export const CreationsDroneSlide = memo(CreationsDroneSlideComponent);

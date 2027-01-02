@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { WireframeMeshVisual } from './PerspectiveVisuals';
 
@@ -10,6 +10,8 @@ interface PerspectiveItem {
   imageSrc?: string;
   imageAlt?: string;
   imagePosition?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   variant?: 'cover' | 'scan';
 }
 
@@ -19,9 +21,11 @@ const PERSPECTIVES: PerspectiveItem[] = [
     kicker: 'Ground',
     href: '#color-grading',
     label: 'High-Quality Color-Graded Photography',
-    imageSrc: '/assets/photos/waterfront-dusk.webp',
-    imageAlt: 'Waterfront apartment building and marina lit at dusk',
-    imagePosition: 'center 58%',
+    imageSrc: '/assets/photos/canal-dusk.webp',
+    imageAlt: 'Canal-side buildings and boats reflected in still water at dusk',
+    imagePosition: 'center 62%',
+    imageWidth: 1200,
+    imageHeight: 1600,
   },
   {
     id: 'aerial-photography',
@@ -52,7 +56,7 @@ const PERSPECTIVES: PerspectiveItem[] = [
   },
 ];
 
-export default function PerspectivesSlide() {
+function PerspectivesSlide() {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
@@ -94,8 +98,8 @@ export default function PerspectivesSlide() {
                     src={item.imageSrc}
                     alt={item.imageAlt ?? item.label}
                     referrerPolicy="no-referrer"
-                    width={1600}
-                    height={900}
+                    width={item.imageWidth ?? 1600}
+                    height={item.imageHeight ?? 900}
                     loading="lazy"
                     decoding="async"
                     style={{ objectPosition: item.imagePosition ?? 'center' }}
@@ -167,3 +171,5 @@ export default function PerspectivesSlide() {
     </section>
   );
 }
+
+export default memo(PerspectivesSlide);

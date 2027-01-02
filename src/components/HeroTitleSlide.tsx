@@ -1,7 +1,9 @@
+import { memo } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
 
 interface HeroTitleSlideProps {
   onOpenGallery: () => void;
+  onPrefetchGallery: () => void;
 }
 
 const PRIMARY_BUTTON =
@@ -10,8 +12,9 @@ const PRIMARY_BUTTON =
 const SECONDARY_BUTTON =
   'hover-lift inline-flex min-h-[50px] w-full shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-line-strong bg-page/75 px-6 py-3 text-sm font-semibold text-ink backdrop-blur-sm hover:border-accent hover:text-accent-ink active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto';
 
-export default function HeroTitleSlide({
+function HeroTitleSlide({
   onOpenGallery,
+  onPrefetchGallery,
 }: HeroTitleSlideProps) {
   return (
     <section
@@ -85,7 +88,13 @@ export default function HeroTitleSlide({
               See what we offer
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <button type="button" onClick={onOpenGallery} className={SECONDARY_BUTTON}>
+            <button
+              type="button"
+              onClick={onOpenGallery}
+              onPointerEnter={onPrefetchGallery}
+              onFocus={onPrefetchGallery}
+              className={SECONDARY_BUTTON}
+            >
               Browse the gallery
             </button>
           </div>
@@ -102,3 +111,5 @@ export default function HeroTitleSlide({
     </section>
   );
 }
+
+export default memo(HeroTitleSlide);

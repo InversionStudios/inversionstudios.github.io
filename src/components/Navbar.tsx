@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 
 export type PageId = 'home' | 'creations' | 'orders';
@@ -18,7 +18,7 @@ const NAV_ITEMS: { id: PageId; label: string; href: string }[] = [
 const PRIMARY_BUTTON =
   'hover-lift min-h-[44px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-[0.8125rem] font-semibold text-white hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
-export default function Navbar({
+function Navbar({
   currentPage,
   theme,
   onToggleTheme,
@@ -129,7 +129,7 @@ export default function Navbar({
         </div>
       </div>
 
-      {mobileMenuOpen && (
+      {mobileMenuOpen ? (
         <div className="menu-drop border-t border-line bg-page md:hidden">
           <nav
             id="mobile-nav"
@@ -163,7 +163,9 @@ export default function Navbar({
             </a>
           </nav>
         </div>
-      )}
+      ) : null}
     </header>
   );
 }
+
+export default memo(Navbar);
